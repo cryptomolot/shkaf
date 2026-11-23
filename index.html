@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Шкаф">
+<meta name="theme-color" content="#8f8cf2">
+<link rel="apple-touch-icon" href="icon.png">
+<title>Шкаф</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700&family=Unbounded:wght@800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1c1740;--paper:#fffdf7;--mat:#8f8cf2;--pop:#ffe45c;--bad:#ff6b5e;--ok:#27c489;--r:18px}
+body.him{--mat:#3bb795}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{font:400 15px/1.4 Onest,system-ui,sans-serif;color:var(--ink);background:var(--mat);
+ background-image:radial-gradient(rgba(255,255,255,.28) 1.2px,transparent 1.4px);background-size:18px 18px;transition:background-color .35s}
+body.lock{overflow:hidden}
+button,select,input{font:inherit;color:inherit}
+button{border:0;background:none;padding:0;cursor:pointer}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+h1,h2,h3{font-family:Unbounded,sans-serif;font-weight:800;margin:0;line-height:1.1}
+#app{max-width:480px;margin:0 auto;min-height:100%;padding:0 14px 104px}
+header{display:flex;align-items:center;justify-content:space-between;padding:12px 0 8px}
+header h1{font-size:22px;letter-spacing:-.02em;color:var(--paper);text-shadow:2px 2px 0 var(--ink)}
+.who{display:flex;background:var(--ink);border-radius:99px;padding:3px}
+.who button{min-height:40px;padding:0 16px;border-radius:99px;color:var(--paper);font-weight:700;font-size:14px}
+.who button[aria-pressed=true]{background:var(--pop);color:var(--ink)}
+.card{background:var(--paper);border:2px solid var(--ink);border-radius:var(--r);box-shadow:4px 4px 0 var(--ink);padding:14px;margin:0 0 16px}
+.card h2{font-size:15px;margin-bottom:10px}
+.card p{margin:0;font-size:14px}
+.row{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 14px 4px;margin:0 -14px}
+.row::-webkit-scrollbar{display:none}
+.pill{flex:none;min-height:42px;padding:0 14px;border-radius:99px;border:2px solid var(--ink);background:var(--paper);font-weight:500;font-size:14px;white-space:nowrap}
+.pill[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.ctl{display:flex;gap:8px;margin:2px 0 10px}
+.sel{position:relative;flex:1;min-width:0}
+.sel label{position:absolute;left:13px;top:5px;font-size:10.5px;font-weight:700;opacity:.65;pointer-events:none}
+.sel select{width:100%;height:48px;padding:16px 22px 0 12px;text-overflow:ellipsis;border-radius:14px;border:2px solid var(--ink);background:var(--paper);font-weight:700;font-size:13.5px;appearance:none;-webkit-appearance:none;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%231c1740' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;background-size:10px}
+.seg{display:flex;flex:none;border:2px solid var(--ink);border-radius:14px;overflow:hidden;background:var(--paper)}
+.seg button{height:44px;padding:0 11px;font-weight:700;font-size:13px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.stage{position:relative;margin:0 0 10px;border-radius:26px;background:rgba(28,23,64,.13);border:2px dashed rgba(255,255,255,.8)}
+.doll{position:relative;width:100%;aspect-ratio:1/1.12;overflow:hidden;border-radius:24px}
+.st{position:absolute;filter:drop-shadow(0 3px 0 rgba(28,23,64,.3));user-select:none;-webkit-user-drag:none}
+.st.photo{border:4px solid #fff;border-radius:12px;object-fit:cover}
+.stamp{position:absolute;right:8px;top:8px;width:78px;height:78px;border-radius:50%;background:var(--pop);border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);
+ display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-9deg);z-index:9}
+.stamp b{font:800 28px/1 Unbounded,sans-serif;letter-spacing:-.04em}
+.stamp span{font-size:10.5px;font-weight:700;margin-top:2px;text-align:center;line-height:1.05}
+.stamp.thunk{animation:thunk .32s cubic-bezier(.3,1.6,.5,1)}
+@keyframes thunk{0%{transform:rotate(-9deg) scale(1.35)}100%{transform:rotate(-9deg) scale(1)}}
+.tuck{position:absolute;left:8px;bottom:8px;z-index:9}
+.mini-btn{min-height:40px;padding:0 13px;border-radius:99px;background:var(--paper);border:2px solid var(--ink);font-size:12.5px;font-weight:700}
+.mini-btn[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.pieces{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 14px 6px;margin:0 -14px 8px}
+.pieces::-webkit-scrollbar{display:none}
+.piece{flex:none;display:flex;align-items:center;gap:7px;max-width:190px;min-height:48px;padding:4px 11px 4px 5px;border-radius:14px;background:var(--paper);border:2px solid var(--ink);text-align:left;font-size:12px;font-weight:500;line-height:1.2}
+.piece img{width:36px;height:36px;object-fit:contain;flex:none}
+.piece span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.warn{background:var(--pop);border:2px solid var(--ink);border-radius:14px;padding:11px 12px;font-size:13.5px;margin:0 0 12px}
+.warn .btn{margin-top:9px;width:100%;background:var(--paper)}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 16px}
+.btn{min-height:48px;padding:8px 10px;border-radius:14px;border:2px solid var(--ink);background:var(--paper);font-weight:700;box-shadow:3px 3px 0 var(--ink);text-align:center}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn.pri{background:var(--pop)}
+.btn.wide{grid-column:1/-1}
+.btn.done{background:var(--ok)}
+#mini{position:fixed;right:10px;top:10px;z-index:30;width:88px;border-radius:16px;background:var(--mat);border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);padding:2px;display:none}
+#mini.on{display:block}
+#mini .doll{border-radius:12px}
+#mini b{position:absolute;left:-6px;top:-6px;font:800 12px Unbounded;background:var(--pop);border:2px solid var(--ink);border-radius:99px;padding:3px 6px}
+.slot{margin:0 0 12px}
+.slot-h{display:flex;align-items:center;justify-content:space-between;margin:0 0 6px}
+.slot-h h3{font-size:13px}
+.strip{display:flex;gap:8px;overflow-x:auto;padding:3px 14px 6px;margin:0 -14px;scroll-snap-type:x proximity;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.chip{position:relative;flex:none;width:76px;height:92px;border-radius:14px;background:rgba(28,23,64,.14);border:2px solid transparent;scroll-snap-align:start;display:flex;align-items:center;justify-content:center}
+.chip img{max-width:66px;max-height:80px}
+.chip.sel{background:var(--paper);border-color:var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.chip i{position:absolute;right:-3px;bottom:-3px;font:800 11px/1 Unbounded,sans-serif;font-style:normal;background:var(--ink);color:var(--paper);padding:4px 5px;border-radius:8px}
+.chip.none{font-size:12px;font-weight:700;text-align:center;line-height:1.2;padding:4px}
+.bar{display:grid;grid-template-columns:74px 1fr 44px;gap:8px;align-items:center;font-size:13px;margin:7px 0 0}
+.bar .tr{height:10px;border-radius:9px;background:#e8e4f4;overflow:hidden}
+.bar .tr u{display:block;height:100%;background:var(--ink);border-radius:9px;transition:width .3s}
+.bar b{text-align:right;font-weight:700}
+.note{grid-column:1/-1;font-size:12.5px;opacity:.75;margin:-3px 0 2px}
+.tip{margin-top:12px;padding:11px 12px;border-radius:12px;background:var(--pop);border:2px solid var(--ink);font-size:13.5px;width:100%;text-align:left}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 8px;margin:10px 0 16px}
+.cell{display:flex;flex-direction:column;align-items:stretch;gap:4px;min-width:0}
+.cell .ph{position:relative;width:100%;padding-top:100%;border-radius:16px;background:rgba(28,23,64,.1)}
+.cell .ph img{position:absolute;left:6%;top:6%;width:88%;height:88%;object-fit:contain;filter:drop-shadow(0 3px 0 rgba(28,23,64,.25))}
+.cell .ph img.photo{object-fit:cover;border-radius:10px;border:3px solid #fff}
+.cell span{font-size:11.5px;line-height:1.2;text-align:center;font-weight:500;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.4em}
+.cell.add .ph{border:2px dashed var(--ink);background:none}
+.cell.add .ph::after{content:"+";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:800 30px Unbounded}
+.count{font-weight:700;margin:6px 0 0}
+.dot{width:36px;height:36px;border-radius:50%;border:2px solid var(--ink);flex:none}
+.dot[aria-pressed=true]{box-shadow:0 0 0 3px var(--pop),0 0 0 5px var(--ink)}
+#sheet{position:fixed;inset:0;z-index:50;display:none;align-items:flex-end;justify-content:center;background:rgba(28,23,64,.55)}
+#sheet.on{display:flex}
+.sh{width:100%;max-width:480px;max-height:92vh;overflow:auto;overscroll-behavior:contain;background:var(--paper);border:2px solid var(--ink);border-bottom:0;border-radius:24px 24px 0 0;padding:16px 16px 28px;animation:up .22s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+.sh .hero{height:240px;border-radius:18px;background:var(--mat);display:flex;align-items:center;justify-content:center;margin:0 0 12px;position:relative}
+.sh .hero img{max-height:216px;max-width:86%;filter:drop-shadow(0 4px 0 rgba(28,23,64,.3))}
+.sh h2{font-size:17px;margin:0 0 8px}
+.sh h3{font-size:13px;margin:14px 0 8px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.tag{font-size:12px;font-weight:500;padding:4px 9px;border-radius:99px;border:1.5px solid var(--ink)}
+.x{position:absolute;right:8px;top:8px;width:44px;height:44px;border-radius:50%;background:var(--paper);border:2px solid var(--ink);font-weight:700}
+.field{display:block;margin:0 0 12px;font-size:13px;font-weight:700}
+.field select,.field input[type=text],.field input[type=number]{display:block;width:100%;margin-top:5px;padding:11px;border-radius:12px;border:2px solid var(--ink);background:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sw{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.err{color:#c22;font-size:13px;font-weight:700;margin:-4px 0 10px;display:none}
+.mates{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px 4px}
+.mates button{flex:none;width:66px;height:78px;border-radius:12px;background:var(--mat);display:flex;align-items:center;justify-content:center}
+.mates img{max-width:58px;max-height:68px}
+.ref{display:grid;grid-template-columns:118px 1fr;gap:14px;align-items:start}.ref svg{width:118px;display:block}.ref ol{margin:0;padding-left:18px;font-size:13.5px;line-height:1.35}.ref li{margin:0 0 7px}
+.probs{margin:0 0 10px;padding-left:18px;font-size:14px}.probs li{margin:0 0 4px}
+label.btn{display:flex;align-items:center;justify-content:center;cursor:pointer}
+.looks{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.look{background:rgba(28,23,64,.12);border:2px dashed rgba(255,255,255,.8);border-radius:18px;padding:6px;position:relative}
+.look .sc{position:absolute;right:6px;top:6px;z-index:5;font:800 13px Unbounded;background:var(--pop);border:2px solid var(--ink);border-radius:99px;padding:4px 8px}
+.look .meta{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:4px 2px 0;font-size:12px;font-weight:700}
+.look .meta button{min-height:40px;padding:0 8px;text-decoration:underline}
+.sub{font-size:15px;margin:14px 0 10px}
+.empty{text-align:center;padding:36px 20px;font-weight:500}
+.big{font:800 38px/1 Unbounded,sans-serif;letter-spacing:-.03em}
+.li{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1.5px solid #e6e1f2;font-size:14px}
+.li:first-of-type{border-top:0}
+.li .mk{flex:none;width:24px;height:24px;border-radius:50%;border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+.li .mk.y{background:var(--ok)}.li .mk.n{background:var(--pop)}
+.li small{display:block;opacity:.75;font-size:12px}
+.li .go{margin-left:auto;flex:none}
+.li img{width:44px;height:44px;object-fit:contain;flex:none}
+.pal{display:flex;height:26px;border-radius:9px;overflow:hidden;border:2px solid var(--ink);margin:6px 0 8px}
+.pal u{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px}
+.legend u{display:inline-block;width:10px;height:10px;border-radius:50%;border:1px solid var(--ink);margin-right:4px;vertical-align:-1px}
+.cov{display:grid;grid-template-columns:86px 1fr 40px;gap:8px;align-items:center;font-size:13px;margin:6px 0}
+.cov .tr{height:12px;border-radius:9px;background:#e8e4f4;overflow:hidden}.cov .tr u{display:block;height:100%;background:var(--ink)}.cov.low .tr u{background:var(--bad)}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;justify-content:center;padding:0 10px calc(10px + env(safe-area-inset-bottom))}
+nav div{display:flex;width:100%;max-width:452px;background:var(--paper);border:2px solid var(--ink);border-radius:22px;box-shadow:4px 4px 0 var(--ink);padding:5px}
+nav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 0 6px;border-radius:16px;text-decoration:none;color:var(--ink);font-size:11.5px;font-weight:700}
+nav a svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav a.on{background:var(--ink);color:var(--paper)}
+.toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:99px;font-weight:700;font-size:13.5px;z-index:60;opacity:0;pointer-events:none;transition:opacity .2s;max-width:92vw}
+.toast.on{opacity:1;pointer-events:auto}
+.toast button{color:var(--pop);font-weight:700;text-decoration:underline;min-height:32px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>Шкаф</h1>
+    <div class="who" role="group" aria-label="Чей шкаф">
+      <button data-act="who" data-v="her">Яна</button>
+      <button data-act="who" data-v="him">Влад</button>
+    </div>
+  </header>
+  <main id="view"></main>
+</div>
+<button id="mini" data-act="top" aria-label="Вернуться к образу"></button>
+<nav aria-label="Разделы"><div>
+  <a href="#look" data-tab="look"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.6L18 9l-4.2 1.4L12 15l-1.8-4.6L6 9l4.2-1.4zM18.5 15l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg>Подбор</a>
+  <a href="#closet" data-tab="closet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8a2.5 2.5 0 1 0-2.5-2.5M12 8v2l9 6.5a1.4 1.4 0 0 1-.8 2.5H3.8a1.4 1.4 0 0 1-.8-2.5L12 10"/></svg>Шкаф</a>
+  <a href="#saved" data-tab="saved"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></svg>Избранное</a>
+  <a href="#audit" data-tab="audit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Разбор</a>
+</div></nav>
+<div id="sheet" role="dialog" aria-modal="true" aria-label="Карточка"></div>
+<div class="toast" id="toast" role="status"></div>
+<script src="img1.js"></script>
+<script src="img2.js"></script>
+<script src="img3.js"></script>
+<script>window.CLOSET=[{"id":"0793","o":"her","c":"top","s":"turtleneck","n":"Чёрная водолазка в рубчик","col":"black","p":"solid","f":3,"w":3,"v":["classic","casual"],"r":"s","iw":520,"ih":469,"pd":[-1.295,-0.082,2.189,1.972],"alt":[],"hex":["#1d1e1e","#333436","#5d5f60"]},{"id":"0794","o":"her","c":"top","s":"sweatshirt","n":"Бордовый свитшот Guess","col":"burgundy","p":"graphic","f":2,"w":3,"v":["casual","street"],"r":"s","iw":520,"ih":428,"pd":[-1.044,-0.17,2.164,1.783],"alt":[],"hex":["#5f3938","#3c2021","#8f5c5a"]},{"id":"0795","o":"her","c":"top","s":"sweater","n":"Молочный свитер с горлом CK","col":"cream","p":"solid","f":2,"w":4,"v":["casual"],"r":"s","iw":520,"ih":481,"pd":[-7.039,2.272,14.256,13.187],"alt":[],"hex":["#c5b196","#d6c5ac","#efe9d8"]},{"id":"0797","o":"her","c":"bottom","s":"skirt","n":"Молочная трикотажная юбка-миди","col":"cream","p":"solid","f":3,"w":3,"v":["classic","romantic"],"r":"","iw":250,"ih":520,"pd":[-0.591,0.438,1.132,2.354],"alt":[],"hex":["#dfc99f","#c7af87"]},{"id":"0798","o":"her","c":"dress","s":"dress","n":"Чёрное платье-комбинация макси","col":"black","p":"solid","f":4,"w":1,"v":["evening"],"r":"","iw":240,"ih":520,"pd":[-0.617,-0.21,1.648,3.579],"alt":[],"hex":["#0a0907","#3b3938","#221f1e"]},{"id":"0799","o":"her","c":"dress","s":"dress","n":"Бордовое трикотажное платье-поло","col":"burgundy","p":"solid","f":3,"w":3,"v":["classic"],"r":"","iw":446,"ih":520,"pd":[-1.222,-0.175,2.445,2.852],"alt":[],"hex":["#2e1217","#51272f","#96515e"]},{"id":"0800","o":"her","c":"dress","s":"dress","n":"Платье с геометрическим принтом","col":"navy","p":"print","f":3,"w":3,"v":["bold","classic"],"r":"","iw":367,"ih":520,"pd":[-1.008,-0.098,2.098,2.974],"alt":[],"hex":["#6e6761","#cabfad","#312f34"]},{"id":"0801","o":"her","c":"dress","s":"dress","n":"Чёрное платье-трапеция","col":"black","p":"solid","f":3,"w":3,"v":["classic"],"r":"","iw":491,"ih":520,"pd":[-1.442,-0.129,3.009,3.192],"alt":[],"hex":["#111110","#2c2c2c","#474746"]},{"id":"0802","o":"her","c":"dress","s":"dress","n":"Коричневое трикотажное платье","col":"brown","p":"solid","f":3,"w":3,"v":["classic","casual"],"r":"","iw":394,"ih":520,"pd":[-1.223,-0.085,2.249,2.972],"alt":[],"hex":["#271914","#44322c","#675148"]},{"id":"0803","o":"her","c":"dress","s":"dress","n":"Сиреневый сарафан макси","col":"purple","p":"solid","f":2,"w":1,"v":["romantic"],"r":"","iw":211,"ih":520,"pd":[-1.294,1.086,2.453,6.044],"alt":[{"id":"0804","t":"back","iw":205,"ih":520,"pd":[-0.257,-0.366,0.783,1.98]}],"hex":["#844674","#ae6aa6","#642d52"]},{"id":"0805","o":"her","c":"dress","s":"dress","n":"Белое атласное платье в цветочек","col":"white","p":"floral","f":4,"w":1,"v":["romantic"],"r":"","iw":199,"ih":520,"pd":[-0.74,-0.142,1.634,4.273],"alt":[],"hex":["#b8ac9a","#cac4ba","#ecede8"]},{"id":"0806","o":"her","c":"dress","s":"dress","n":"Чёрно-белое платье с цветами","col":"black","p":"floral","f":3,"w":1,"v":["romantic"],"r":"","iw":318,"ih":520,"pd":[-0.783,-0.129,1.649,2.699],"alt":[],"hex":["#746e64","#171514","#46413c"]},{"id":"0807","o":"her","c":"dress","s":"dress","n":"Коричневое платье с белым воротником","col":"brown","p":"solid","f":3,"w":2,"v":["classic","romantic"],"r":"","iw":216,"ih":520,"pd":[-0.909,-0.243,1.805,4.335],"alt":[],"hex":["#170f0b","#2e221f","#624d44"]},{"id":"0808","o":"her","c":"dress","s":"dress","n":"Красное платье-футляр","col":"red","p":"solid","f":4,"w":2,"v":["bold","evening"],"r":"","iw":209,"ih":520,"pd":[-0.558,-0.082,1.398,3.485],"alt":[],"hex":["#4f0709","#681013","#8d1a1b"]},{"id":"0809","o":"her","c":"dress","s":"dress","n":"Малиновое платье-пиджак","col":"fuchsia","p":"solid","f":4,"w":2,"v":["classic","bold"],"r":"","iw":396,"ih":520,"pd":[-1.07,-0.276,2.186,2.867],"alt":[],"hex":["#6b1525","#92263d","#d64c6c"]},{"id":"0811","o":"her","c":"dress","s":"dress","n":"Персиковое платье-рубашка в цветочек","col":"peach","p":"floral","f":2,"w":1,"v":["romantic"],"r":"","iw":191,"ih":520,"pd":[-0.737,-0.325,1.594,4.342],"alt":[],"hex":["#b28565","#d2a687","#f4dac2"]},{"id":"0812","o":"her","c":"dress","s":"dress","n":"Чёрное платье с кружевным воротником","col":"black","p":"solid","f":4,"w":2,"v":["romantic","evening"],"r":"","iw":305,"ih":520,"pd":[-0.801,-0.138,1.627,2.766],"alt":[],"hex":["#151311","#383431","#716960"]},{"id":"0813","o":"her","c":"dress","s":"dress","n":"Голубое платье из шитья","col":"lightblue","p":"solid","f":2,"w":1,"v":["romantic"],"r":"","iw":286,"ih":520,"pd":[-0.729,-0.166,1.546,2.808],"alt":[],"hex":["#aca5a4","#e4e4e4","#c6c2c2"]},{"id":"0814","o":"her","c":"dress","s":"dress","n":"Яркое платье с абстрактным принтом","col":"multi","p":"print","f":3,"w":1,"v":["bold"],"r":"","iw":436,"ih":520,"pd":[-1.223,-0.259,2.414,2.881],"alt":[],"hex":["#c5b790","#876a5d","#33211b"]},{"id":"0816","o":"her","c":"dress","s":"dress","n":"Малиновое платье на запах","col":"fuchsia","p":"solid","f":3,"w":1,"v":["romantic","bold"],"r":"","iw":320,"ih":520,"pd":[-0.852,-0.26,1.657,2.691],"alt":[],"hex":["#791722","#972333","#c2364d"]},{"id":"2414","o":"her","c":"top","s":"shirt","n":"Голубая рубашка оверсайз","col":"lightblue","p":"solid","f":3,"w":2,"v":["classic","casual"],"r":"so","iw":520,"ih":363,"pd":[-1.542,-0.158,3.179,2.225],"alt":[],"hex":["#eae9e3","#cbc8c2","#a19b95"]},{"id":"2416","o":"her","c":"top","s":"blouse","n":"Оливковая блуза с V-вырезом","col":"olive","p":"solid","f":3,"w":1,"v":["casual"],"r":"s","iw":397,"ih":520,"pd":[-0.712,-0.21,1.507,1.976],"alt":[],"hex":["#5a4f35","#887e5a","#b8ae7e"]},{"id":"2417","o":"her","c":"top","s":"shirt","n":"Белая рубашка","col":"white","p":"solid","f":3,"w":2,"v":["classic"],"r":"so","iw":437,"ih":520,"pd":[-0.847,-0.14,1.775,2.113],"alt":[],"hex":["#edeae2","#c9c0b3","#a2937f"]},{"id":"2419","o":"her","c":"top","s":"blouse","n":"Красная блуза с баской","col":"red","p":"solid","f":3,"w":1,"v":["romantic","bold"],"r":"s","iw":398,"ih":520,"pd":[-0.688,-0.224,1.379,1.803],"alt":[],"hex":["#7b1618","#d73134","#9f1d20"]},{"id":"2420","o":"her","c":"top","s":"sweater","n":"Молочный укороченный свитер с косами","col":"cream","p":"solid","f":2,"w":3,"v":["casual"],"r":"s","iw":520,"ih":401,"pd":[-1.268,-0.095,2.567,1.979],"alt":[],"hex":["#b29b75","#ede6c9","#907c5f"]},{"id":"2421","o":"her","c":"top","s":"blouse","n":"Блуза в горошек с воротником","col":"cream","p":"dots","f":3,"w":1,"v":["romantic"],"r":"s","iw":520,"ih":490,"pd":[-0.765,-0.366,1.586,1.495],"alt":[],"hex":["#a79371","#f0ebd4","#caba98"]},{"id":"2422","o":"her","c":"top","s":"sweater","n":"Серый жилет с рукавами рубашки","col":"gray","p":"solid","f":3,"w":3,"v":["classic"],"r":"s","iw":520,"ih":342,"pd":[-1.549,-0.198,3.156,2.073],"alt":[],"hex":["#5d617d","#968977","#d2d2d1"]},{"id":"2424","o":"her","c":"layer","s":"jacket","n":"Клетчатая куртка-рубашка","col":"beige","p":"check","f":2,"w":3,"v":["casual","street"],"r":"o","iw":520,"ih":415,"pd":[-1.134,-0.17,2.41,1.923],"alt":[],"hex":["#7f7365","#413b37","#b2a796"]},{"id":"2425","o":"her","c":"top","s":"polo","n":"Трикотажное поло в полоску","col":"beige","p":"stripe","f":2,"w":2,"v":["casual"],"r":"s","iw":520,"ih":459,"pd":[-0.615,-0.134,1.486,1.31],"alt":[],"hex":["#b39c77","#e4dbc0","#4c4039"]},{"id":"2426","o":"her","c":"top","s":"tshirt","n":"Белая футболка с объёмным цветком","col":"white","p":"solid","f":2,"w":1,"v":["romantic","casual"],"r":"s","iw":476,"ih":520,"pd":[-0.854,-0.159,2.011,2.198],"alt":[],"hex":["#b9a891","#f2f0e7","#d3c8b4"]},{"id":"2427","o":"her","c":"top","s":"tshirt","n":"Белый укороченный топ Tommy","col":"white","p":"solid","f":2,"w":1,"v":["casual","sport"],"r":"s","iw":520,"ih":325,"pd":[-0.916,-0.077,1.811,1.133],"alt":[],"hex":["#b8a992","#f4f3eb","#d9d2c3"]},{"id":"2429","o":"her","c":"layer","s":"jacket","n":"Бежевая олимпийка","col":"beige","p":"solid","f":2,"w":3,"v":["sport","casual"],"r":"so","iw":420,"ih":520,"pd":[-0.764,-0.087,1.698,2.103],"alt":[],"hex":["#8e705a","#b69982","#e6d0b9"]},{"id":"2431","o":"her","c":"layer","s":"cardigan","n":"Чёрно-молочный кардиган-жакет","col":"cream","p":"print","f":3,"w":3,"v":["classic"],"r":"so","iw":384,"ih":520,"pd":[-0.755,-0.195,1.6,2.17],"alt":[],"hex":["#9f9588","#e1dac5","#635b51"]},{"id":"2433","o":"her","c":"top","s":"vest","n":"Серый жилет в полоску","col":"gray","p":"stripe","f":4,"w":1,"v":["classic"],"r":"so","iw":375,"ih":520,"pd":[-0.791,-0.592,1.664,2.307],"alt":[],"hex":["#2f2a25","#46403a","#69645e"]},{"id":"2434","o":"her","c":"top","s":"shirt","n":"Серая укороченная рубашка с поясом","col":"gray","p":"stripe","f":3,"w":2,"v":["classic","street"],"r":"s","iw":520,"ih":505,"pd":[-1.544,-0.32,3.384,3.288],"alt":[],"hex":["#6b655c","#cdcfca","#48423c"]},{"id":"2436","o":"her","c":"layer","s":"cardigan","n":"Серый кардиган с ромбами","col":"gray","p":"print","f":3,"w":3,"v":["classic","casual"],"r":"so","iw":456,"ih":520,"pd":[-1.52,-0.415,3.312,3.775],"alt":[{"id":"2437","t":"open","iw":502,"ih":520,"pd":[-1.561,-1.023,3.363,3.479]}],"hex":["#3b3633","#73716e","#b4b7b7"]},{"id":"2438","o":"her","c":"top","s":"vest","n":"Вязаный жилет с овечками","col":"multi","p":"print","f":2,"w":2,"v":["casual","bold"],"r":"so","iw":401,"ih":520,"pd":[-1.099,-0.592,2.288,2.966],"alt":[],"hex":["#d2dddd","#99998f","#79632e"]},{"id":"2439","o":"her","c":"layer","s":"jacket","n":"Твидовая куртка-рубашка с кожей","col":"gray","p":"print","f":3,"w":3,"v":["street"],"r":"o","iw":500,"ih":520,"pd":[-1.137,-0.086,2.401,2.497],"alt":[{"id":"2441","t":"open","iw":520,"ih":517,"pd":[-1.273,-0.265,2.543,2.529]}],"hex":["#48423d","#211e1d","#726c66"]},{"id":"2442","o":"her","c":"top","s":"blouse","n":"Розовая блуза с золотым принтом","col":"fuchsia","p":"print","f":2,"w":1,"v":["bold"],"r":"s","iw":520,"ih":411,"pd":[-0.997,-0.304,2.058,1.627],"alt":[],"hex":["#932b43","#ad6e51","#e65c90"]},{"id":"2443","o":"her","c":"top","s":"polo","n":"Молочное трикотажное поло","col":"cream","p":"solid","f":3,"w":2,"v":["classic"],"r":"s","iw":520,"ih":512,"pd":[-0.706,-0.115,1.739,1.71],"alt":[],"hex":["#bba689","#f2ecdb","#a58e72"]},{"id":"2444","o":"her","c":"top","s":"cardigan","n":"Молочный кардиган с баской и вышивкой","col":"cream","p":"solid","f":3,"w":3,"v":["romantic"],"r":"s","iw":520,"ih":511,"pd":[-1.056,-0.175,2.159,2.122],"alt":[],"hex":["#967e65","#f3ebd6","#b59e83"]},{"id":"2445","o":"her","c":"top","s":"tshirt","n":"Серо-голубая футболка с жёлтыми полосами","col":"gray","p":"stripe","f":2,"w":2,"v":["casual","sport"],"r":"s","iw":503,"ih":520,"pd":[-0.734,-0.128,1.63,1.684],"alt":[],"hex":["#7f736b","#cac5c5","#f4e8ba"]},{"id":"2446","o":"her","c":"top","s":"tshirt","n":"Футболка Luscious с клубникой","col":"white","p":"graphic","f":2,"w":1,"v":["casual"],"r":"s","iw":520,"ih":469,"pd":[-0.697,-0.145,1.569,1.416],"alt":[],"hex":["#bba88e","#ede7d8","#916f62"]},{"id":"2447","o":"her","c":"top","s":"cardigan","n":"Молочный кардиган с чёрной отделкой","col":"cream","p":"solid","f":3,"w":2,"v":["romantic"],"r":"s","iw":520,"ih":425,"pd":[-1.126,-0.326,2.407,1.968],"alt":[],"hex":["#b7a280","#d2bf9e","#f0ead7"]},{"id":"2448","o":"her","c":"top","s":"longsleeve","n":"Голубой лонгслив с цветами","col":"lightblue","p":"solid","f":2,"w":2,"v":["romantic"],"r":"s","iw":520,"ih":413,"pd":[-1.323,-0.146,2.719,2.158],"alt":[],"hex":["#898584","#a09d9d","#dfe4e8"]},{"id":"2449","o":"her","c":"top","s":"sweater","n":"Молочный свитер с бантом","col":"cream","p":"solid","f":3,"w":3,"v":["romantic"],"r":"s","iw":520,"ih":398,"pd":[-2.183,-0.346,4.372,3.349],"alt":[],"hex":["#b89f7f","#f1ebd6","#d8c5a7"]},{"id":"2450","o":"her","c":"top","s":"cardigan","n":"Голубой кардиган с коротким рукавом","col":"lightblue","p":"solid","f":3,"w":2,"v":["romantic"],"r":"s","iw":520,"ih":493,"pd":[-1.518,-0.854,3.415,3.235],"alt":[],"hex":["#9c938d","#dcdee1","#b5b1af"]},{"id":"2452","o":"her","c":"layer","s":"blazer","n":"Красный укороченный жакет с розой","col":"red","p":"solid","f":4,"w":2,"v":["bold","evening"],"r":"o","iw":520,"ih":370,"pd":[-2.238,-0.74,4.655,3.316],"alt":[{"id":"2451","t":"open","iw":519,"ih":520,"pd":[-0.981,-0.273,2.126,2.129]}],"hex":["#751619","#db3a3b","#a72628"]},{"id":"2453","o":"her","c":"top","s":"tshirt","n":"Розовая футболка в рубчик","col":"pink","p":"solid","f":2,"w":1,"v":["casual"],"r":"s","iw":520,"ih":510,"pd":[-0.767,-0.171,1.547,1.518],"alt":[],"hex":["#b58773","#f5d8cb","#d8ad9d"]},{"id":"2454","o":"her","c":"top","s":"tshirt","n":"Синяя футболка в рубчик","col":"navy","p":"solid","f":2,"w":1,"v":["casual"],"r":"s","iw":473,"ih":406,"pd":[-0.788,-0.155,1.701,1.46],"alt":[],"hex":["#26252d","#717a98","#585e75"]},{"id":"2455","o":"her","c":"top","s":"tshirt","n":"Белая футболка в рубчик","col":"white","p":"solid","f":2,"w":1,"v":["casual"],"r":"s","iw":520,"ih":367,"pd":[-0.867,-0.171,2.046,1.443],"alt":[],"hex":["#f1eee5","#bba994","#a48f7a"]},{"id":"2456","o":"her","c":"top","s":"polo","n":"Белое поло с коричневым воротником","col":"white","p":"solid","f":2,"w":1,"v":["casual","classic"],"r":"s","iw":520,"ih":377,"pd":[-1.064,-0.211,2.106,1.527],"alt":[],"hex":["#b4a48e","#e7e3d8","#2b2120"]},{"id":"2457","o":"her","c":"top","s":"tshirt","n":"Молочная футболка с лампасами","col":"cream","p":"solid","f":2,"w":1,"v":["casual"],"r":"s","iw":520,"ih":399,"pd":[-0.948,-0.178,2.021,1.551],"alt":[],"hex":["#bfad96","#a7937b","#f2eee2"]},{"id":"2458","o":"her","c":"top","s":"tshirt","n":"Белая базовая футболка","col":"white","p":"solid","f":2,"w":1,"v":["casual"],"r":"s","iw":520,"ih":440,"pd":[-0.885,-0.125,1.998,1.691],"alt":[],"hex":["#eeebe2","#b1a08b","#cfc4b5"]},{"id":"2459","o":"her","c":"top","s":"croptop","n":"Чёрная укороченная футболка","col":"black","p":"solid","f":2,"w":1,"v":["casual"],"r":"s","iw":520,"ih":356,"pd":[-0.762,-0.128,1.633,1.117],"alt":[],"hex":["#1d1b1a","#393735","#5a5855"]},{"id":"2460","o":"her","c":"top","s":"tshirt","n":"Бело-серая футболка-реглан","col":"white","p":"solid","f":2,"w":1,"v":["sport","casual"],"r":"s","iw":520,"ih":503,"pd":[-0.649,-0.169,1.446,1.397],"alt":[],"hex":["#ae9d89","#edebe3","#cfc7ba"]},{"id":"2461","o":"her","c":"top","s":"tshirt","n":"Белая футболка Guess","col":"white","p":"graphic","f":2,"w":1,"v":["casual"],"r":"s","iw":454,"ih":520,"pd":[-0.597,-0.182,1.487,1.702],"alt":[],"hex":["#ac947d","#f5efe4","#c3b09b"]},{"id":"2462","o":"her","c":"top","s":"tshirt","n":"Персиковая футболка Levi's","col":"peach","p":"graphic","f":2,"w":1,"v":["casual"],"r":"s","iw":473,"ih":520,"pd":[-0.776,-0.185,1.696,1.865],"alt":[],"hex":["#af8566","#f5e1ca","#dbb89b"]},{"id":"2463","o":"her","c":"top","s":"tshirt","n":"Красная футболка с принтом","col":"red","p":"graphic","f":2,"w":1,"v":["casual","bold"],"r":"s","iw":520,"ih":396,"pd":[-0.831,-0.171,1.786,1.359],"alt":[],"hex":["#7f2522","#e74e4c","#ad2f2e"]},{"id":"2464","o":"her","c":"top","s":"tshirt","n":"Футболка с газетным принтом","col":"white","p":"print","f":2,"w":1,"v":["street"],"r":"s","iw":498,"ih":419,"pd":[-0.652,-0.18,1.443,1.214],"alt":[],"hex":["#a59584","#eeebe3","#c8c1b8"]},{"id":"2465","o":"her","c":"top","s":"tshirt","n":"Голубая укороченная футболка","col":"lightblue","p":"graphic","f":2,"w":1,"v":["casual"],"r":"s","iw":520,"ih":410,"pd":[-0.749,-0.169,1.689,1.331],"alt":[],"hex":["#898580","#e1e7eb","#9f9e9c"]},{"id":"2466","o":"her","c":"top","s":"croptop","n":"Жёлтый вязаный топ","col":"yellow","p":"solid","f":2,"w":1,"v":["bold"],"r":"s","iw":477,"ih":442,"pd":[-0.573,-0.209,1.186,1.099],"alt":[],"hex":["#c29622","#e5ca3c","#a17620"]},{"id":"2467","o":"her","c":"top","s":"tshirt","n":"Оливковая футболка с вырезом","col":"olive","p":"solid","f":2,"w":1,"v":["street"],"r":"s","iw":452,"ih":520,"pd":[-0.577,-0.161,1.218,1.401],"alt":[],"hex":["#7a6c55","#968a73","#b9b39c"]},{"id":"2468","o":"her","c":"top","s":"croptop","n":"Бордовый бархатный топ","col":"burgundy","p":"solid","f":3,"w":1,"v":["evening"],"r":"s","iw":368,"ih":340,"pd":[-0.434,-0.076,0.961,0.888],"alt":[],"hex":["#731620","#4f0c15","#951f2d"]},{"id":"2469","o":"her","c":"top","s":"croptop","n":"Персиковый корсет с бахромой","col":"peach","p":"solid","f":4,"w":1,"v":["evening","bold"],"r":"s","iw":371,"ih":482,"pd":[-0.483,-0.43,1.022,1.327],"alt":[],"hex":["#a87259","#e2b297","#8d8274"]},{"id":"2470","o":"her","c":"top","s":"croptop","n":"Коричневый топ-бандо","col":"brown","p":"solid","f":2,"w":1,"v":["casual"],"r":"s","iw":438,"ih":355,"pd":[-0.461,-0.067,1.095,0.887],"alt":[],"hex":["#4a3128","#926e5c","#6d4f43"]},{"id":"2471","o":"her","c":"top","s":"croptop","n":"Белый топ-халтер с вырезом","col":"white","p":"solid","f":3,"w":1,"v":["evening","bold"],"r":"s","iw":389,"ih":520,"pd":[-0.5,-0.09,1.021,1.366],"alt":[],"hex":["#b9a58d","#d4c7b6","#ece7dc"]},{"id":"2472","o":"her","c":"top","s":"blouse","n":"Золотистая блуза с открытыми плечами","col":"camel","p":"solid","f":3,"w":1,"v":["romantic","evening"],"r":"s","iw":520,"ih":459,"pd":[-0.788,-0.405,1.438,1.269],"alt":[],"hex":["#88643d","#b38b5b","#e3c691"]},{"id":"2473","o":"her","c":"top","s":"croptop","n":"Чёрный атласный топ с розой","col":"black","p":"solid","f":4,"w":1,"v":["evening"],"r":"s","iw":344,"ih":474,"pd":[-0.444,-0.049,0.944,1.3],"alt":[],"hex":["#141112","#222021","#3e3c3d"]},{"id":"2475","o":"her","c":"top","s":"croptop","n":"Серый топ со сборкой","col":"gray","p":"solid","f":2,"w":1,"v":["casual"],"r":"s","iw":474,"ih":372,"pd":[-0.683,-0.274,1.425,1.118],"alt":[],"hex":["#978a7a","#7c6d5d","#bfb7ac"]},{"id":"2476","o":"her","c":"top","s":"bodysuit","n":"Серо-голубое боди с кружевом","col":"lightblue","p":"solid","f":3,"w":1,"v":["romantic"],"r":"s","iw":324,"ih":520,"pd":[-0.595,-0.349,1.219,1.955],"alt":[],"hex":["#5d5a60","#969db3","#d8cfbc"]},{"id":"2477","o":"her","c":"top","s":"croptop","n":"Чёрный топ с цепочками","col":"black","p":"solid","f":3,"w":1,"v":["street"],"r":"s","iw":379,"ih":485,"pd":[-0.458,-0.146,0.99,1.266],"alt":[],"hex":["#171717","#404244","#2b2c2d"]},{"id":"2479","o":"her","c":"layer","s":"cardigan","n":"Молочный пушистый кардиган","col":"cream","p":"solid","f":2,"w":3,"v":["romantic","casual"],"r":"so","iw":520,"ih":451,"pd":[-1.091,-0.13,2.258,1.957],"alt":[{"id":"2480","t":"open","iw":457,"ih":520,"pd":[-0.826,-0.2,1.7,1.933]}],"hex":["#ad9877","#c3b08f","#ece7d2"]},{"id":"2482","o":"her","c":"top","s":"turtleneck","n":"Сиреневая водолазка","col":"purple","p":"solid","f":3,"w":3,"v":["classic"],"r":"s","iw":473,"ih":520,"pd":[-1.059,-0.112,2.059,2.262],"alt":[],"hex":["#8d656f","#e1c2d9","#b48fa0"]},{"id":"2483","o":"her","c":"top","s":"sweater","n":"Свитер-поло в широкую полоску","col":"pink","p":"stripe","f":2,"w":3,"v":["casual"],"r":"s","iw":520,"ih":398,"pd":[-1.345,-0.245,2.827,2.164],"alt":[],"hex":["#c7a085","#504840","#ecdccc"]},{"id":"2484","o":"her","c":"top","s":"sweater","n":"Серый свитер на молнии","col":"gray","p":"solid","f":2,"w":4,"v":["casual"],"r":"s","iw":427,"ih":520,"pd":[-1.002,-0.254,1.895,2.311],"alt":[],"hex":["#453d36","#2c2520","#6a635b"]},{"id":"2486","o":"her","c":"layer","s":"jacket","n":"Молочная флисовая кофта","col":"cream","p":"solid","f":1,"w":4,"v":["sport"],"r":"so","iw":520,"ih":422,"pd":[-1.233,-0.129,2.513,2.039],"alt":[{"id":"2485","t":"open","iw":520,"ih":500,"pd":[-1.11,-0.144,2.28,2.192]}],"hex":["#b8a184","#d1bca0","#f2eddf"]},{"id":"2487","o":"her","c":"top","s":"longsleeve","n":"Серый лонгслив-поло","col":"gray","p":"solid","f":2,"w":2,"v":["casual"],"r":"s","iw":477,"ih":520,"pd":[-0.768,-0.247,1.764,1.922],"alt":[],"hex":["#554f48","#3f3934","#85817c"]},{"id":"2489","o":"her","c":"top","s":"sweatshirt","n":"Сиреневый укороченный свитшот","col":"purple","p":"solid","f":1,"w":3,"v":["sport"],"r":"s","iw":520,"ih":456,"pd":[-1.15,-0.102,2.276,1.996],"alt":[],"hex":["#665f74","#bbbde5","#4a4558"]},{"id":"2490","o":"her","c":"top","s":"sweater","n":"Бежевый свитер в полоску","col":"beige","p":"stripe","f":2,"w":3,"v":["casual"],"r":"s","iw":520,"ih":490,"pd":[-0.942,-0.162,1.883,1.774],"alt":[],"hex":["#a39076","#735b42","#e4dfd0"]},{"id":"2491","o":"her","c":"top","s":"longsleeve","n":"Серое поло в полоску","col":"gray","p":"stripe","f":2,"w":2,"v":["casual"],"r":"s","iw":520,"ih":472,"pd":[-1.049,-0.119,2.028,1.839],"alt":[],"hex":["#4c453f","#afaa9f","#756f67"]},{"id":"2492","o":"her","c":"top","s":"bodysuit","n":"Оливковое боди с длинным рукавом","col":"olive","p":"solid","f":2,"w":2,"v":["casual","sport"],"r":"s","iw":509,"ih":520,"pd":[-0.989,-0.179,2.061,2.107],"alt":[],"hex":["#463c2c","#6d624b","#beb287"]},{"id":"2493","o":"her","c":"top","s":"blouse","n":"Молочная блуза «летучая мышь»","col":"cream","p":"solid","f":3,"w":2,"v":["classic"],"r":"s","iw":520,"ih":459,"pd":[-1.019,-0.231,2.115,1.868],"alt":[],"hex":["#b29a7f","#c6af92","#dbcbb3"]},{"id":"2494","o":"her","c":"top","s":"longsleeve","n":"Чёрный лонгслив с вырезом-каплей","col":"black","p":"solid","f":3,"w":2,"v":["evening"],"r":"s","iw":511,"ih":520,"pd":[-0.96,-0.44,1.643,1.673],"alt":[],"hex":["#131213","#302f30","#4f4f50"]},{"id":"2495","o":"her","c":"dress","s":"dress","n":"Чёрное мини-платье с воротничком","col":"black","p":"solid","f":4,"w":2,"v":["classic","romantic"],"r":"","iw":306,"ih":520,"pd":[-0.814,-0.167,1.654,2.805],"alt":[],"hex":["#0f0d0c","#2f2d2b","#5a5753"]},{"id":"2496","o":"her","c":"dress","s":"dress","n":"Бежевое платье с плиссе и ремнём","col":"cream","p":"solid","f":4,"w":2,"v":["classic"],"r":"","iw":294,"ih":520,"pd":[-0.678,-0.088,1.554,2.741],"alt":[],"hex":["#c0a483","#f5ead6","#dcc7aa"]},{"id":"2497","o":"her","c":"dress","s":"dress","n":"Бежевое платье-макси с разрезами","col":"beige","p":"solid","f":4,"w":3,"v":["classic","bold"],"r":"","iw":321,"ih":520,"pd":[-1.251,-0.164,2.566,4.161],"alt":[],"hex":["#826446","#a68765","#e1c8a1"]},{"id":"2499","o":"her","c":"dress","s":"dress","n":"Серое трикотажное платье-макси","col":"gray","p":"solid","f":3,"w":3,"v":["casual","classic"],"r":"","iw":289,"ih":520,"pd":[-0.891,-0.106,2.178,3.929],"alt":[],"hex":["#85796d","#6a5e52","#ada49a"]},{"id":"2500","o":"her","c":"dress","s":"dress","n":"Чёрное бархатное платье с плиссе","col":"black","p":"solid","f":5,"w":2,"v":["evening"],"r":"","iw":295,"ih":520,"pd":[-1.03,-0.117,2.17,3.819],"alt":[],"hex":["#130f0e","#322b28","#5b524d"]},{"id":"2502","o":"her","c":"dress","s":"dress","n":"Синее платье с кожаными рукавами","col":"blue","p":"solid","f":4,"w":2,"v":["bold"],"r":"","iw":411,"ih":520,"pd":[-1.257,-0.361,2.496,3.158],"alt":[],"hex":["#0f245c","#2853b7","#131315"]},{"id":"2504","o":"her","c":"dress","s":"dress","n":"Коричневое платье-свитер с цепочкой","col":"brown","p":"solid","f":3,"w":4,"v":["classic","casual"],"r":"","iw":318,"ih":520,"pd":[-1.321,-0.15,2.631,4.305],"alt":[],"hex":["#371f15","#4e3122","#724e39"]},{"id":"2505","o":"her","c":"dress","s":"dress","n":"Синее платье с бантом","col":"blue","p":"solid","f":4,"w":2,"v":["classic","romantic"],"r":"","iw":405,"ih":520,"pd":[-1.181,-0.112,2.497,3.209],"alt":[],"hex":["#0f154d","#2637a5","#070b32"]},{"id":"2506","o":"her","c":"dress","s":"dress","n":"Серое платье-макси без рукавов","col":"gray","p":"solid","f":3,"w":2,"v":["casual"],"r":"","iw":178,"ih":520,"pd":[-0.676,-0.139,1.4,4.1],"alt":[],"hex":["#948980","#7c6e61","#bbb4ad"]},{"id":"2508","o":"her","c":"dress","s":"dress","n":"Чёрное бархатное платье с разрезом","col":"black","p":"solid","f":5,"w":3,"v":["evening"],"r":"","iw":284,"ih":520,"pd":[-2.648,1.838,6.47,11.883],"alt":[],"hex":["#050507","#151519","#2b2b2e"]},{"id":"2509","o":"her","c":"dress","s":"dress","n":"Синее мини-платье с воланами","col":"blue","p":"solid","f":4,"w":2,"v":["romantic","bold"],"r":"","iw":462,"ih":520,"pd":[-0.956,-0.41,2.06,2.317],"alt":[],"hex":["#111944","#384ead","#243275"]},{"id":"2510","o":"her","c":"bottom","s":"trousers","n":"Светло-серые широкие брюки","col":"gray","p":"solid","f":3,"w":2,"v":["classic","casual"],"r":"","iw":237,"ih":520,"pd":[-0.629,0.442,1.386,3.035],"alt":[],"hex":["#93816f","#ad9d8c","#d9d0c3"]},{"id":"2511","o":"her","c":"bottom","s":"trousers","n":"Леопардовые палаццо","col":"beige","p":"animal","f":2,"w":1,"v":["bold"],"r":"","iw":233,"ih":520,"pd":[-0.659,0.564,1.378,3.08],"alt":[],"hex":["#1b130e","#7e654d","#48372b"]},{"id":"2512","o":"her","c":"bottom","s":"trousers","n":"Леопардовые брюки клёш","col":"beige","p":"animal","f":2,"w":2,"v":["bold"],"r":"","iw":218,"ih":520,"pd":[-0.513,0.556,1.247,2.976],"alt":[],"hex":["#493a2b","#776043","#1f1915"]},{"id":"2513","o":"her","c":"dress","s":"jumpsuit","n":"Чёрный комбинезон на бретелях","col":"black","p":"solid","f":2,"w":1,"v":["casual"],"r":"","iw":178,"ih":520,"pd":[-0.584,-0.301,1.297,3.8],"alt":[],"hex":["#040405","#17171a","#2d2c31"]},{"id":"2514","o":"her","c":"bottom","s":"trousers","n":"Пудровые джоггеры","col":"beige","p":"solid","f":2,"w":2,"v":["casual","sport"],"r":"","iw":233,"ih":520,"pd":[-0.593,0.503,1.386,3.093],"alt":[],"hex":["#8a6d5b","#725749","#af9483"]},{"id":"2515","o":"her","c":"bottom","s":"jeans","n":"Белые широкие джинсы","col":"white","p":"solid","f":2,"w":2,"v":["casual"],"r":"","iw":249,"ih":520,"pd":[-0.698,0.568,1.359,2.839],"alt":[],"hex":["#cbb59a","#b9a388","#deceb7"]},{"id":"2517","o":"her","c":"bottom","s":"leggings","n":"Тёмно-синие леггинсы клёш","col":"navy","p":"solid","f":1,"w":2,"v":["sport"],"r":"","iw":210,"ih":520,"pd":[-0.62,0.514,1.281,3.164],"alt":[],"hex":["#07060b","#23222b","#494752"]},{"id":"2518","o":"her","c":"bottom","s":"trousers","n":"Коричневые карго","col":"brown","p":"solid","f":2,"w":2,"v":["street"],"r":"","iw":242,"ih":520,"pd":[-0.438,0.463,1.047,2.245],"alt":[],"hex":["#46352b","#271a14","#6c5749"]},{"id":"2519","o":"her","c":"bottom","s":"jeans","n":"Синие прямые джинсы","col":"denim","p":"solid","f":2,"w":2,"v":["casual"],"r":"","iw":226,"ih":520,"pd":[-0.517,0.601,1.329,3.052],"alt":[],"hex":["#252c3b","#3d495d","#6b83a3"]},{"id":"2520","o":"her","c":"bottom","s":"trousers","n":"Чёрные кожаные леггинсы","col":"black","p":"solid","f":3,"w":2,"v":["street","evening"],"r":"","iw":232,"ih":520,"pd":[-0.548,0.586,1.287,2.881],"alt":[],"hex":["#090706","#1e1a18","#363431"]},{"id":"2521","o":"her","c":"bottom","s":"jeans","n":"Серо-голубые джинсы клёш","col":"denim","p":"solid","f":2,"w":2,"v":["casual"],"r":"","iw":214,"ih":520,"pd":[-0.596,0.596,1.349,3.284],"alt":[],"hex":["#3f434b","#2a2d34","#586273"]},{"id":"2522","o":"her","c":"bottom","s":"jeans","n":"Тёмно-синие джинсы клёш","col":"denim","p":"solid","f":2,"w":2,"v":["casual"],"r":"","iw":231,"ih":520,"pd":[-0.673,0.628,1.419,3.2],"alt":[],"hex":["#1a1e29","#2e3442","#455168"]},{"id":"2523","o":"her","c":"bottom","s":"leggings","n":"Коричневые леггинсы","col":"brown","p":"solid","f":1,"w":2,"v":["sport"],"r":"","iw":226,"ih":520,"pd":[-0.566,0.476,1.283,2.951],"alt":[],"hex":["#261610","#1a0b07","#3f2c24"]},{"id":"2524","o":"her","c":"bottom","s":"leggings","n":"Чёрные леггинсы","col":"black","p":"solid","f":1,"w":2,"v":["sport","casual"],"r":"","iw":222,"ih":520,"pd":[-0.569,0.488,1.272,2.978],"alt":[],"hex":["#020203","#161618","#27262a"]},{"id":"2525","o":"her","c":"bottom","s":"trousers","n":"Чёрные брюки клёш с пуговицами","col":"black","p":"solid","f":4,"w":2,"v":["classic"],"r":"","iw":220,"ih":520,"pd":[-0.628,0.6,1.225,2.885],"alt":[],"hex":["#030304","#1a1a1c","#363435"]},{"id":"2526","o":"her","c":"bottom","s":"skirt","n":"Белая мини-юбка","col":"white","p":"solid","f":2,"w":1,"v":["romantic","casual"],"r":"","iw":371,"ih":435,"pd":[-0.634,0.525,1.363,1.598],"alt":[],"hex":["#b9ab9d","#d0c8c0","#e9e7e2"]},{"id":"2527","o":"her","c":"bottom","s":"skirt","n":"Юбка-карандаш в клетку","col":"beige","p":"check","f":4,"w":2,"v":["classic"],"r":"","iw":320,"ih":520,"pd":[-0.55,0.558,1.31,2.131],"alt":[],"hex":["#927964","#6b5443","#9f6f54"]},{"id":"2529","o":"her","c":"dress","s":"dress","n":"Бежевое мини-платье с кружевом","col":"beige","p":"solid","f":3,"w":1,"v":["romantic"],"r":"","iw":383,"ih":520,"pd":[-0.856,-0.346,1.867,2.534],"alt":[],"hex":["#8b7157","#dac7ab","#6b533d"]},{"id":"2530","o":"her","c":"bottom","s":"skirt","n":"Чёрная кожаная юбка-миди","col":"black","p":"solid","f":3,"w":2,"v":["classic","bold"],"r":"","iw":321,"ih":520,"pd":[-0.875,0.486,1.868,3.029],"alt":[],"hex":["#0a0a0b","#232323","#3f3f3e"]},{"id":"2531","o":"her","c":"bottom","s":"skirt","n":"Чёрная юбка в горошек с воланом","col":"black","p":"dots","f":3,"w":1,"v":["romantic"],"r":"","iw":284,"ih":520,"pd":[-0.698,0.618,1.567,2.868],"alt":[],"hex":["#070709","#282729"]},{"id":"2533","o":"her","c":"bottom","s":"skirt","n":"Тёмно-зелёная плиссированная мини","col":"green","p":"solid","f":2,"w":2,"v":["classic","casual"],"r":"","iw":394,"ih":421,"pd":[-0.763,0.551,1.53,1.635],"alt":[],"hex":["#0b0f0f","#202728","#3f4a49"]},{"id":"2542","o":"him","c":"top","s":"tshirt","n":"Чёрная футболка с лисой и раменом","col":"black","p":"graphic","f":2,"w":1,"v":["street"],"r":"s","iw":435,"ih":520,"pd":null,"alt":[],"hex":["#111114","#4c494b","#c1beb9"]},{"id":"2544","o":"him","c":"top","s":"tshirt","n":"Песочная футболка Tommy Hilfiger","col":"beige","p":"graphic","f":2,"w":1,"v":["casual"],"r":"s","iw":402,"ih":520,"pd":null,"alt":[],"hex":["#826847","#af9670","#dfc9a0"]},{"id":"2545","o":"him","c":"top","s":"sweatshirt","n":"Свитшот хаки на молнии","col":"olive","p":"solid","f":2,"w":3,"v":["casual"],"r":"s","iw":472,"ih":520,"pd":null,"alt":[],"hex":["#64563f","#8c7e64","#b5a98c"]},{"id":"2546","o":"him","c":"top","s":"shirt","n":"Бежевая рубашка в клетку","col":"beige","p":"check","f":2,"w":2,"v":["casual"],"r":"so","iw":459,"ih":520,"pd":null,"alt":[],"hex":["#b5aa97","#8b7c67","#ded9cc"]},{"id":"2547","o":"him","c":"top","s":"shirt","n":"Двухцветная рубашка-овершот","col":"cream","p":"solid","f":2,"w":2,"v":["casual","street"],"r":"so","iw":501,"ih":520,"pd":null,"alt":[],"hex":["#c9bb9f","#5b543b","#ac9c80"]},{"id":"2549","o":"him","c":"top","s":"tshirt","n":"Белая базовая футболка","col":"white","p":"solid","f":2,"w":1,"v":["casual"],"r":"s","iw":518,"ih":520,"pd":null,"alt":[],"hex":["#b1a89b","#988c7e","#c6c0b7"]},{"id":"2550","o":"him","c":"top","s":"polo","n":"Коричневое поло","col":"brown","p":"solid","f":3,"w":1,"v":["classic","casual"],"r":"s","iw":408,"ih":520,"pd":null,"alt":[],"hex":["#453328","#6c5340","#b29374"]},{"id":"2551","o":"him","c":"top","s":"tshirt","n":"Чёрная футболка с космонавтом","col":"black","p":"graphic","f":2,"w":1,"v":["street"],"r":"s","iw":413,"ih":520,"pd":null,"alt":[],"hex":["#19191a","#403d3d","#717476"]},{"id":"2552","o":"him","c":"top","s":"tshirt","n":"Песочная футболка Calvin Klein","col":"beige","p":"graphic","f":2,"w":1,"v":["casual"],"r":"s","iw":451,"ih":520,"pd":null,"alt":[],"hex":["#b29670","#866a4a","#dfc69d"]},{"id":"2553","o":"him","c":"top","s":"tshirt","n":"Голубая футболка","col":"lightblue","p":"solid","f":2,"w":1,"v":["casual"],"r":"s","iw":441,"ih":520,"pd":null,"alt":[],"hex":["#9e9d9c","#b9bdbf","#827f7d"]},{"id":"2554","o":"him","c":"top","s":"tshirt","n":"Молочная футболка с японским принтом","col":"cream","p":"graphic","f":2,"w":1,"v":["street"],"r":"s","iw":488,"ih":520,"pd":null,"alt":[],"hex":["#dfd4ba","#ad9a7d","#62564e"]},{"id":"2555","o":"him","c":"top","s":"shirt","n":"Рубашка с маской кицунэ","col":"red","p":"print","f":2,"w":1,"v":["bold","street"],"r":"s","iw":422,"ih":520,"pd":null,"alt":[],"hex":["#ba3621","#321f1d","#beb2a8"]},{"id":"2556","o":"him","c":"top","s":"shirt","n":"Рубашка с принтом-пейзажем","col":"lightblue","p":"print","f":2,"w":1,"v":["bold"],"r":"s","iw":418,"ih":520,"pd":null,"alt":[],"hex":["#222121","#62615e","#7484a5"]},{"id":"2557","o":"him","c":"top","s":"tshirt","n":"Белая футболка Los Angeles","col":"white","p":"graphic","f":2,"w":1,"v":["casual"],"r":"s","iw":489,"ih":520,"pd":null,"alt":[],"hex":["#dfddd7","#bab09f","#8d8273"]},{"id":"2558","o":"him","c":"top","s":"shirt","n":"Рубашка с Фудзи","col":"cream","p":"print","f":2,"w":1,"v":["bold"],"r":"s","iw":437,"ih":520,"pd":null,"alt":[],"hex":["#968e84","#cac9c1","#3e4a59"]},{"id":"2559","o":"him","c":"top","s":"tshirt","n":"Фисташковая футболка с котом-диджеем","col":"olive","p":"graphic","f":2,"w":1,"v":["casual"],"r":"s","iw":449,"ih":520,"pd":null,"alt":[],"hex":["#8e896f","#cbccb4","#302926"]},{"id":"2560","o":"him","c":"top","s":"shirt","n":"Рубашка с карпами","col":"navy","p":"print","f":2,"w":1,"v":["bold","street"],"r":"s","iw":401,"ih":520,"pd":null,"alt":[],"hex":["#705751","#1f1c22","#a89e95"]},{"id":"2561","o":"him","c":"top","s":"tshirt","n":"Голубая футболка Guess","col":"lightblue","p":"solid","f":2,"w":1,"v":["casual"],"r":"s","iw":385,"ih":520,"pd":null,"alt":[],"hex":["#686664","#a4a9ad","#828384"]},{"id":"2562","o":"him","c":"top","s":"tshirt","n":"Бежевая «варёная» футболка","col":"beige","p":"solid","f":2,"w":1,"v":["casual","street"],"r":"s","iw":450,"ih":520,"pd":null,"alt":[],"hex":["#746551","#93846d","#b5a78e"]},{"id":"2563","o":"him","c":"top","s":"tshirt","n":"Светло-серая базовая футболка","col":"gray","p":"solid","f":2,"w":1,"v":["casual"],"r":"s","iw":477,"ih":520,"pd":null,"alt":[],"hex":["#716356","#92887b","#b5ada1"]},{"id":"2564","o":"him","c":"top","s":"tshirt","n":"Серая базовая футболка","col":"gray","p":"solid","f":2,"w":1,"v":["casual"],"r":"s","iw":448,"ih":520,"pd":null,"alt":[],"hex":["#403b39","#635e5c","#84807e"]},{"id":"2565","o":"him","c":"top","s":"hoodie","n":"Синее худи Guess","col":"navy","p":"print","f":2,"w":3,"v":["street"],"r":"s","iw":455,"ih":520,"pd":null,"alt":[],"hex":["#161821","#31353f","#58606f"]},{"id":"2566","o":"him","c":"top","s":"polo","n":"Молочное ажурное поло","col":"cream","p":"solid","f":3,"w":1,"v":["classic"],"r":"s","iw":445,"ih":520,"pd":null,"alt":[],"hex":["#a59582","#c2b5a3","#e4e0d6"]},{"id":"2567","o":"him","c":"top","s":"tshirt","n":"Трикотажная футболка с горчичной кокеткой","col":"cream","p":"stripe","f":3,"w":2,"v":["classic","casual"],"r":"s","iw":419,"ih":520,"pd":null,"alt":[],"hex":["#a4988a","#d4cec4","#6f5a43"]},{"id":"2568","o":"him","c":"top","s":"polo","n":"Бордовое трикотажное поло","col":"burgundy","p":"solid","f":3,"w":2,"v":["classic"],"r":"s","iw":439,"ih":520,"pd":null,"alt":[],"hex":["#180911","#321d29","#513444"]},{"id":"2569","o":"him","c":"top","s":"polo","n":"Бежевое фактурное поло","col":"beige","p":"solid","f":3,"w":1,"v":["classic"],"r":"s","iw":443,"ih":520,"pd":null,"alt":[],"hex":["#958571","#b7aa98","#ddd5c7"]},{"id":"2570","o":"him","c":"top","s":"polo","n":"Тёмно-синее поло в полоску","col":"navy","p":"stripe","f":3,"w":2,"v":["classic"],"r":"s","iw":422,"ih":520,"pd":null,"alt":[],"hex":["#0f0f14","#2d2f37","#606068"]},{"id":"2571","o":"him","c":"top","s":"polo","n":"Молочное поло ажурной вязки","col":"cream","p":"solid","f":3,"w":1,"v":["classic"],"r":"s","iw":443,"ih":520,"pd":null,"alt":[],"hex":["#a8957e","#c4b7a3","#e2daca"]},{"id":"2572","o":"him","c":"top","s":"polo","n":"Серо-зелёное поло","col":"olive","p":"solid","f":3,"w":1,"v":["classic"],"r":"s","iw":431,"ih":520,"pd":null,"alt":[],"hex":["#59564e","#7f7f79","#a0a49f"]},{"id":"2573","o":"him","c":"top","s":"sweatshirt","n":"Светлый свитшот на молнии","col":"gray","p":"solid","f":2,"w":3,"v":["casual"],"r":"s","iw":449,"ih":520,"pd":null,"alt":[],"hex":["#928684","#b5acae","#6e6362"]},{"id":"2574","o":"him","c":"top","s":"tshirt","n":"Белая футболка Tommy Jeans","col":"white","p":"graphic","f":2,"w":1,"v":["casual"],"r":"s","iw":441,"ih":520,"pd":null,"alt":[],"hex":["#b1a697","#dfdcd4","#525e95"]},{"id":"2575","o":"him","c":"top","s":"tshirt","n":"Футболка с красным цветочным принтом","col":"multi","p":"print","f":2,"w":1,"v":["bold"],"r":"s","iw":426,"ih":520,"pd":null,"alt":[],"hex":["#2f211f","#6e554f","#984539"]},{"id":"2576","o":"him","c":"top","s":"sweater","n":"Пудровый свитер-поло","col":"beige","p":"solid","f":3,"w":4,"v":["classic","casual"],"r":"s","iw":520,"ih":512,"pd":null,"alt":[],"hex":["#735b4e","#9f8578","#d1b9ab"]},{"id":"2577","o":"him","c":"top","s":"sweater","n":"Молочный свитер с V-вырезом","col":"cream","p":"solid","f":3,"w":4,"v":["classic"],"r":"s","iw":520,"ih":516,"pd":null,"alt":[],"hex":["#a2937a","#c1b8a1","#e2ddcb"]},{"id":"2578","o":"him","c":"layer","s":"cardigan","n":"Оливковый кардиган крупной вязки","col":"olive","p":"solid","f":3,"w":4,"v":["casual","classic"],"r":"o","iw":520,"ih":503,"pd":null,"alt":[{"id":"2579","t":"open","iw":510,"ih":520,"pd":null}],"hex":["#3d3729","#615d4c","#201d16"]},{"id":"2581","o":"him","c":"layer","s":"cardigan","n":"Песочный кардиган-жакет","col":"camel","p":"solid","f":3,"w":3,"v":["classic"],"r":"o","iw":517,"ih":520,"pd":null,"alt":[],"hex":["#725436","#9a7750","#ceac7d"]},{"id":"2582","o":"him","c":"layer","s":"jacket","n":"Чёрная ветровка","col":"black","p":"solid","f":2,"w":3,"v":["sport"],"r":"o","iw":432,"ih":520,"pd":null,"alt":[],"hex":["#413b35","#29231f","#5e5951"]},{"id":"2584","o":"him","c":"top","s":"longsleeve","n":"Бордовый джемпер","col":"burgundy","p":"solid","f":3,"w":2,"v":["classic"],"r":"s","iw":520,"ih":518,"pd":null,"alt":[],"hex":["#3f1e21","#613539","#220d0f"]},{"id":"2585","o":"him","c":"top","s":"polo","n":"Поло с длинным рукавом в полоску","col":"cream","p":"stripe","f":3,"w":2,"v":["classic"],"r":"s","iw":509,"ih":520,"pd":null,"alt":[],"hex":["#ab9c89","#dbd2c3","#67615a"]},{"id":"2587","o":"him","c":"layer","s":"hoodie","n":"Тёмное худи на молнии","col":"black","p":"solid","f":2,"w":4,"v":["street"],"r":"o","iw":448,"ih":520,"pd":null,"alt":[],"hex":["#37312b","#554f47","#1e1a17"]},{"id":"2589","o":"him","c":"layer","s":"cardigan","n":"Бежевый кардиган с карманами","col":"beige","p":"solid","f":3,"w":3,"v":["classic"],"r":"o","iw":495,"ih":520,"pd":null,"alt":[],"hex":["#796653","#a89581","#dacbb5"]}];</script>
+<script>"use strict";
+/* ---------- dictionaries ---------- */
+const COL={black:{ru:'чёрный',pl:'чёрные',hex:'#1d1b22',k:'n'},white:{ru:'белый',pl:'белые',hex:'#ffffff',k:'n'},cream:{ru:'молочный',pl:'молочные',hex:'#f3ead8',k:'n'},beige:{ru:'бежевый',pl:'бежевые',hex:'#d9c3a3',k:'n'},gray:{ru:'серый',pl:'серые',hex:'#9a9aa3',k:'n'},denim:{ru:'деним',pl:'джинсовые',hex:'#4d6a96',k:'n'},
+ navy:{ru:'тёмно-синий',pl:'тёмно-синие',hex:'#232a4d',k:'s',h:230},brown:{ru:'коричневый',pl:'коричневые',hex:'#6b4630',k:'s',h:28},camel:{ru:'песочный',pl:'песочные',hex:'#c08a4e',k:'s',h:35},olive:{ru:'оливковый',pl:'оливковые',hex:'#7c7f55',k:'s',h:75},
+ blue:{ru:'синий',pl:'синие',hex:'#2740d8',k:'a',h:228},lightblue:{ru:'голубой',pl:'голубые',hex:'#bcd3ee',k:'a',h:212,pastel:1},green:{ru:'зелёный',pl:'зелёные',hex:'#1f4b3a',k:'a',h:150},red:{ru:'красный',pl:'красные',hex:'#d42a2a',k:'a',h:2},burgundy:{ru:'бордовый',pl:'бордовые',hex:'#6e1f33',k:'a',h:345},
+ pink:{ru:'розовый',pl:'розовые',hex:'#f3bfc6',k:'a',h:350,pastel:1},fuchsia:{ru:'малиновый',pl:'малиновые',hex:'#d42c63',k:'a',h:338},purple:{ru:'сиреневый',pl:'сиреневые',hex:'#b69be0',k:'a',h:270,pastel:1},yellow:{ru:'жёлтый',pl:'жёлтые',hex:'#f0c930',k:'a',h:50},peach:{ru:'персиковый',pl:'персиковые',hex:'#f5c2a5',k:'a',h:22,pastel:1},
+ multi:{ru:'разноцветный',pl:'разноцветные',hex:'linear-gradient(135deg,#ff6b5e,#ffe45c,#27c489,#2740d8)',k:'a'},animal:{ru:'леопард',pl:'леопардовые',hex:'#c79a55',k:'a',h:35}};
+const SUB={tshirt:['футболка','футболки'],croptop:['топ','топы'],blouse:['блуза','блузы'],shirt:['рубашка','рубашки'],polo:['поло','поло'],longsleeve:['лонгслив','лонгсливы'],turtleneck:['водолазка','водолазки'],bodysuit:['боди','боди'],sweater:['свитер','свитеры'],sweatshirt:['свитшот','свитшоты'],hoodie:['худи','худи'],cardigan:['кардиган','кардиганы'],vest:['жилет','жилеты'],
+ jacket:['куртка','куртки'],blazer:['жакет','жакеты'],cape:['накидка','накидки'],jeans:['джинсы','джинсы'],trousers:['брюки','брюки'],leggings:['леггинсы','леггинсы'],shorts:['шорты','шорты'],skirt:['юбка','юбки'],dress:['платье','платья'],jumpsuit:['комбинезон','комбинезоны'],sneakers:['кеды','кеды'],boots:['ботинки','ботинки'],heels:['туфли','туфли'],coat:['пальто','пальто']};
+const THIN=['tshirt','croptop','blouse','shirt','polo','longsleeve','turtleneck','bodysuit'];
+const PAT={solid:'без рисунка',stripe:'полоска',check:'клетка',dots:'горошек',floral:'цветы',print:'принт',graphic:'рисунок',animal:'леопард'};
+const VIBE={casual:'на каждый день',classic:'классика',romantic:'романтика',street:'стрит',sport:'спорт',evening:'вечер',bold:'яркое'};
+const OCC={home:{ru:'Дома',gen:'дома',f:[1,2],v:['casual','sport']},walk:{ru:'Прогулка',gen:'прогулки',f:[2,3],v:['casual','street','romantic']},work:{ru:'Работа',gen:'работы',f:[3,4],v:['classic']},
+ date:{ru:'Свидание',gen:'свидания',f:[3,4],v:['romantic','bold','evening']},party:{ru:'Вечер',gen:'вечера',f:[3,5],v:['evening','bold']},sport:{ru:'Спорт',gen:'спорта',f:[1,2],v:['sport']}};
+const TEMP={hot:{ru:'Жара +25°',b:[.8,1.5]},warm:{ru:'Тепло +18°',b:[1.2,2.3]},cool:{ru:'Свежо +8°',b:[1.9,3.2]},cold:{ru:'Мороз −5°',b:[2.6,4.6]}};
+const MODE={set:{ru:'Верх + низ'},dress:{ru:'Платье'}};
+const SLOT={outer:'Верхняя одежда',layer:'Второй слой',top:'Верх',dress:'Платье',bottom:'Низ',shoes:'Обувь'};
+const NONE={layer:'без слоя',shoes:'без обуви',outer:'без неё'};
+const CATS=[['all','Всё'],['top','Верх'],['layer','Второй слой'],['bottom','Низ'],['dress','Платья'],['shoes','Обувь'],['outer','Пальто и куртки']];
+const FORM=['','домашнее или спорт','повседневное','аккуратное','нарядное','вечернее'],WARM=['','лёгкое, на жару','обычное','тёплое','очень тёплое'];
+const PRESET={tee:{ru:'Футболка',c:'top',s:'tshirt',f:2,w:1,v:['casual'],sil:'tee',r:'s'},shirt:{ru:'Рубашка',c:'top',s:'shirt',f:3,w:2,v:['classic','casual'],sil:'long',r:'so'},
+ sweater:{ru:'Свитер или худи',c:'top',s:'sweater',f:2,w:4,v:['casual'],sil:'long',r:'s'},cardigan:{ru:'Кардиган или жакет',c:'layer',s:'cardigan',f:3,w:3,v:['classic','casual'],sil:'long',r:'o'},
+ jeans:{ru:'Джинсы',c:'bottom',s:'jeans',f:2,w:2,v:['casual','street'],sil:'pants',r:''},trousers:{ru:'Брюки',c:'bottom',s:'trousers',f:3,w:2,v:['classic','casual'],sil:'pants',r:''},
+ shorts:{ru:'Шорты',c:'bottom',s:'shorts',f:2,w:1,v:['casual','sport'],sil:'shorts',r:'',summer:1},skirt:{ru:'Юбка',c:'bottom',s:'skirt',f:3,w:2,v:['romantic','classic'],sil:'skirt',r:''},
+ dress:{ru:'Платье',c:'dress',s:'dress',f:3,w:2,v:['romantic'],sil:'dress',r:''},sneakers:{ru:'Кеды или кроссовки',c:'shoes',s:'sneakers',f:2,w:2,v:['casual','sport','street'],sil:'shoe',r:''},
+ boots:{ru:'Ботинки',c:'shoes',s:'boots',f:3,w:3,v:['classic','street','casual'],sil:'boot',r:''},heels:{ru:'Туфли',c:'shoes',s:'heels',f:4,w:1,v:['classic','evening','romantic'],sil:'shoe',r:''},
+ coat:{ru:'Пальто или куртка',c:'outer',s:'coat',f:3,w:4,v:['classic','casual'],sil:'long',r:''}};
+const SIL={tee:{d:'M35 8c5 6 25 6 30 0l25 12-8 20-12-5v57H30V35l-12 5-8-20z',vb:[100,100]},long:{d:'M35 8c5 6 25 6 30 0l22 10 8 62-13 2-7-40v50H25V42l-7 40-13-2 8-62z',vb:[100,100]},
+ pants:{d:'M5 4h40l3 102H29L25 30 21 106H2z',vb:[50,110]},shorts:{d:'M6 4h48l4 42H35l-5-20-5 20H2z',vb:[60,50]},skirt:{d:'M22 4h26l18 72H4z',vb:[70,80]},
+ dress:{d:'M24 4c4 5 18 5 22 0l8 8-5 20 17 74H4l17-74-5-20z',vb:[70,110]},shoe:{d:'M4 34c12 0 22-12 30-22l10 10c9 7 30 8 44 14v10H4z',vb:[100,50]},boot:{d:'M10 4h26v38c10 8 22 8 30 16v16H10z',vb:[70,80]}};
+const cls=k=>COL[k].k;
+/* ---------- state ---------- */
+const KEY='shkaf-v1';
+let S={who:'her',occ:'walk',temp:['cold','cold','cold','cool','warm','warm','hot','warm','warm','cool','cold','cold'][new Date().getMonth()],never:[],mode:{her:'set',him:'set'},cur:{her:null,him:null},lock:{},saved:[],log:[],hidden:[],custom:[],edits:{},filt:'all',fcol:null};
+try{const j=JSON.parse(localStorage.getItem(KEY)||'null');if(j)S=Object.assign(S,j)}catch(e){}
+if(!OCC[S.occ])S.occ='walk';if(!TEMP[S.temp])S.temp='cool';
+let tuckOverride=null,saveWarned=false;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){if(!saveWarned){saveWarned=true;toast('Память телефона заполнена: новые изменения не сохранятся')}}};
+let ITEMS=[],BY={},MED={};
+function reindex(){const all=(window.CLOSET||[]).concat(S.custom).map(i=>Object.assign({},i,S.edits[i.id]||{}));BY={};all.forEach(i=>BY[i.id]=i);ITEMS=all.filter(i=>!S.hidden.includes(i.id))}
+(function(){const g={},med=a=>{a=a.slice().sort((x,y)=>x-y);return a[a.length>>1]};
+  (window.CLOSET||[]).filter(i=>i.o==='her'&&i.pd).forEach(i=>{for(const k of [i.c+'|'+i.s,i.c])(g[k]=g[k]||[]).push(i.pd)});
+  for(const k in g)if(g[k].length>=4||!k.includes('|'))MED[k]={y:med(g[k].map(p=>p[1])),w:med(g[k].map(p=>p[2])),h:med(g[k].map(p=>p[3]))};
+  const d={top:{y:0,w:2.2,h:2.3},layer:{y:0,w:2.5,h:2.5},bottom:{y:1.8,w:1.5,h:4},dress:{y:0,w:2,h:4.5},shoes:{y:6,w:.8,h:.5},outer:{y:-.05,w:2.6,h:3.6}};
+  for(const k in d)if(!MED[k])MED[k]=d[k]})();
+reindex();
+const mine=(who=S.who)=>ITEMS.filter(i=>i.o===who);
+const $=(s,r=document)=>r.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const low=s=>s.charAt(0).toLowerCase()+s.slice(1);
+function silURI(kind,hex){const k=SIL[kind],svg=`<svg xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" viewBox="-6 -6 ${k.vb[0]+12} ${k.vb[1]+12}"><path d="${k.d}" fill="${hex.startsWith('#')?hex:'#ff8a3d'}" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke"/><path d="${k.d}" fill="none" stroke="rgba(28,23,64,.4)" stroke-width="1.5" stroke-linejoin="round"/></svg>`;return 'data:image/svg+xml,'+encodeURIComponent(svg)}
+const src=(i,alt)=>i.photo||(i.sil?silURI(i.sil,COL[i.col].hex):(window.IMG[alt||i.id]||''));
+const thumb=i=>`<img loading="lazy" alt=""${i.photo?' class="photo"':''} src="${src(i)}">`;
+/* ---------- scoring ---------- */
+const hd=(a,b)=>{let d=Math.abs(a-b);return Math.min(d,360-d)};
+const rgb=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16));
+const vivid=h=>{const c=rgb(h);return Math.max(...c)-Math.min(...c)>55};
+const near=(a,b)=>{const x=rgb(a),y=rgb(b);return Math.hypot(x[0]-y[0],x[1]-y[1],x[2]-y[2])<52};
+function vol(i){const n=i.n.toLowerCase();
+  if(/оверсайз|широк|палаццо|карго|джоггер|летучая/.test(n))return 2;
+  if(/рубчик|карандаш|трикотажная юбка|кожаные леггинсы|бандо|корсет/.test(n))return 0;
+  if(['leggings','bodysuit','croptop','turtleneck','longsleeve'].includes(i.s))return 0;
+  if(['sweater','sweatshirt','hoodie'].includes(i.s))return /укороч/.test(n)?1:2;
+  return 1}
+const bare=i=>i.s==='croptop'||/корсет|бандо|халтер|открытыми плечами|прозрачн|комбинац|кружевом|вырезом/.test(i.n.toLowerCase());
+const shortLegs=i=>i.s==='shorts'||(/мини/.test(i.n.toLowerCase()))||((i.c==='dress'||i.s==='skirt')&&i.w<=1);
+function colorPart(its){
+  if(its.length===1)return{v:19,n:'Одна вещь — сочетать не с чем, цвет судить рано'};
+  const fam=[...new Set(its.map(i=>i.p==='animal'?'animal':i.col))];
+  const acc=fam.filter(k=>cls(k)==='a'),semi=fam.filter(k=>cls(k)==='s');
+  const ru=k=>COL[k].ru; let v,n;
+  if(!acc.length){
+    if(!semi.length){
+      if(fam.every(k=>k==='black')){v=20;n='Тотал-блэк: строго и всегда уместно'}
+      else if(fam.every(k=>['white','cream','beige'].includes(k))){v=22;n='Светлое тон в тон'}
+      else{v=19;n='Спокойная нейтральная гамма, без акцента'}
+    }else if(semi.length===1){v=21;n='Нейтральная база и '+ru(semi[0])}
+    else if(semi.includes('navy')&&semi.includes('brown')){v=18;n='Тёмно-синий и коричневый рядом теряются'}
+    else{v=21;n='Тёплые приглушённые оттенки рядом'}
+  }else if(acc.length===1){
+    if(acc[0]==='multi'||acc[0]==='animal'){v=20;n='Пёстрая вещь — единственный акцент, остальное спокойное'}
+    else{v=semi.length>1?20:22;n='Один акцент ('+ru(acc[0])+') на спокойной базе'}
+  }else if(acc.length===2){
+    const [a,b]=acc.map(k=>COL[k]);
+    if(a.h==null||b.h==null||acc.includes('animal')){v=10;n='Пёстрая вещь и ещё один яркий цвет: перебор'}
+    else if(a.pastel&&b.pastel){v=20;n='Пастель с пастелью: мягко'}
+    else if(hd(a.h,b.h)<45){v=21;n=ru(acc[0])+' и '+ru(acc[1])+': родственные оттенки'}
+    else if(hd(a.h,b.h)>=150){v=19;n=ru(acc[0])+' и '+ru(acc[1])+': смелый контраст'}
+    else{v=9;n=ru(acc[0])+' и '+ru(acc[1])+' спорят друг с другом'}
+  }else{v=4;n='Слишком много цветов: '+acc.map(ru).join(', ')}
+  const echo=its.some(p=>p.p!=='solid'&&p.hex&&its.some(q=>q!==p&&q.hex&&q.col!==p.col&&cls(q.col)!=='n'&&p.hex.slice(1).some(h=>vivid(h)&&near(h,q.hex[0]))));
+  if(echo&&v>=16){v+=3;n+='. Цвет из рисунка повторяется в другой вещи'}
+  n=n.charAt(0).toUpperCase()+n.slice(1);
+  return{v:Math.max(0,Math.min(25,v)),n};
+}
+function patPart(its){const p=its.filter(i=>i.p!=='solid').length;
+  if(p===1&&its.find(i=>i.p!=='solid').p==='graphic')return{v:6,n:'Рисунок только на футболке: небольшой акцент'};
+  return p===0?{v:5,n:'Без рисунков: спокойно, но без изюминки'}:p===1?{v:8,n:'Один рисунок, остальное его поддерживает'}:p===2?{v:3,n:'Два рисунка сразу: рискованно'}:{v:0,n:'Три рисунка в одном образе'}}
+const HARD=[['sport','evening'],['sport','romantic']];
+const SOFT=['casual street','casual sport','casual classic','casual romantic','classic romantic','classic evening','evening bold','romantic bold','street bold','street sport','romantic evening','classic bold'];
+function aff(A,B){if(A[0]===B[0])return 1;if(A.some(x=>B.includes(x)))return .88;
+  if(A.some(x=>B.some(y=>SOFT.includes(x+' '+y)||SOFT.includes(y+' '+x))))return .75;
+  if(HARD.some(([x,y])=>(A.includes(x)&&B.includes(y))||(A.includes(y)&&B.includes(x))))return 0;return .4}
+function stylePart(its){const f=its.map(i=>i.f),d=Math.max(...f)-Math.min(...f);
+  let fv=[9,8,6,2,0][Math.min(d,4)],sum=0,pairs=0,worst=1,wp=null;
+  for(let a=0;a<its.length;a++)for(let b=a+1;b<its.length;b++){const x=aff(its[a].v,its[b].v);sum+=x;pairs++;if(x<worst){worst=x;wp=[its[a],its[b]]}}
+  const vv=pairs?Math.round(8*sum/pairs):5,v=fv+vv;let n;
+  if(d>=3){const lo=its.find(i=>i.f===Math.min(...f)),hi=its.find(i=>i.f===Math.max(...f));n='Разный уровень нарядности: «'+lo.n+'» и «'+hi.n+'»'}
+  else if(worst===0)n='Разные настроения: '+VIBE[wp[0].v[0]]+' и '+VIBE[wp[1].v[0]];
+  else if(d===2)n='Смесь простого и нарядного: работает, если это задумано';
+  else if(v>=16)n='Вещи из одной истории';
+  else n='Уровень нарядности совпадает, настроение немного разное';
+  return{v,n}}
+function shapePart(o){const g=k=>o[k]&&BY[o[k]],t=g('top'),b=g('bottom');
+  if(g('dress'))return{v:7,n:'Платье само держит силуэт'};
+  if(!t||!b)return{v:0,n:'Нет низа — силуэт не оценить'};
+  const x=vol(t),y=vol(b);
+  if(x===2&&y===2)return{v:4,n:'Объёмный верх и широкий низ: фигура теряется'};
+  if((x===2&&y===0)||(x===0&&y===2))return{v:10,n:'Объём уравновешен облегающей вещью'};
+  if(x===0&&y===0)return{v:7,n:'Всё по фигуре: стройно, без игры объёмов'};
+  return{v:7,n:'Спокойный силуэт без крайностей'}}
+function occPart(its,occ){const O=OCC[occ],fa=its.reduce((s,i)=>s+i.f,0)/its.length;
+  const dist=fa<O.f[0]?O.f[0]-fa:fa>O.f[1]?fa-O.f[1]:0,share=its.filter(i=>i.v.some(x=>O.v.includes(x))).length/its.length;
+  let v=16-10*dist+(share-.5)*10,n=null;const cap=(m,t)=>{if(v>m){v=m;n=t}};
+  if(occ==='work'&&its.some(bare))cap(9,'Слишком открыто для работы');
+  if(occ==='sport'){if(its.some(i=>(i.c==='dress'&&i.s!=='jumpsuit')||i.s==='skirt'||i.s==='jeans'))cap(6,'В этом неудобно заниматься');else if(share<.5)cap(10,'Спортивных вещей здесь меньше половины')}
+  if(occ==='party'&&!its.some(i=>i.v.includes('evening')||i.v.includes('bold')))cap(13,'Для вечера не хватает нарядной или яркой вещи');
+  if(occ==='home'&&its.some(i=>i.f>=4))cap(7,'Для дома слишком нарядно');
+  if(occ==='walk'&&its.some(i=>i.f>=5))cap(9,'Вечерняя вещь на прогулке выглядит странно');
+  v=Math.max(0,Math.min(22,Math.round(v)));
+  if(!n)n=dist>.6?(fa<O.f[0]?'Простовато для '+O.gen:'Слишком нарядно для '+O.gen):v>=20?'Точно в повод':v>=16?'Подходит по уровню и настроению':'По уровню подходит, по настроению не совсем';
+  return{v,n}}
+function warmth(o){const g=k=>o[k]&&BY[o[k]];let w=g('dress')?g('dress').w:g('top')&&g('bottom')?.6*g('top').w+.4*g('bottom').w:g('top')?g('top').w:2;
+  if(g('layer'))w+=.3*g('layer').w;if(g('outer'))w+=.4*g('outer').w;return w}
+function tempPart(o,c){
+  if(c.occ==='home')return{v:15,n:'Дома погода не важна'};
+  const its=itemsOf(o),B=TEMP[c.temp].b,W=warmth(o),d=W<B[0]?W-B[0]:W>B[1]?W-B[1]:0,chilly=c.temp==='cool'||c.temp==='cold';
+  let v=d===0?(W>B[0]+.2&&W<B[1]-.2?18:16):18-13*Math.abs(d),n;
+  if(chilly&&!o.layer&&its.some(i=>i.c!=='dress'&&bare(i))){v-=4;n='Открытый верх не по погоде'}
+  if(chilly&&its.some(shortLegs)){v-=c.temp==='cold'?8:3;n='Ноги открыты — будет холодно'}
+  if(c.temp==='hot'&&its.some(i=>i.w>=4)){v-=8;n='В очень тёплой вещи будет жарко'}
+  const sh=o.shoes&&BY[o.shoes];if(sh&&((c.temp==='hot'&&sh.w>=3)||(c.temp==='cold'&&sh.w<=1))){v-=5;n='Обувь не по погоде'}
+  v=Math.max(0,Math.min(18,Math.round(v)));
+  if(!n)n=d===0?'По погоде':d<0?(d<-.8?'Замёрзнешь':'Прохладновато: нужна вещь потеплее или слой'):(d>.8?'Будет жарко':'Чуть теплее, чем нужно');
+  if(chilly&&!o.outer&&v>=12)n+='. На улицу — с верхней одеждой';
+  return{v,n}}
+const itemsOf=o=>['outer','layer','top','dress','bottom','shoes'].map(k=>o[k]&&BY[o[k]]).filter(Boolean);
+const coreOf=o=>['layer','top','dress','bottom','shoes'].map(k=>o[k]&&BY[o[k]]).filter(Boolean);
+function score(o,c){const its=coreOf(o);if(!its.length)return{t:0,p:[],inc:true};
+  const p=[['Цвета',25,colorPart(its)],['Рисунки',8,patPart(its)],['Стиль',17,stylePart(its)],['Силуэт',10,shapePart(o)],['Повод',22,occPart(its,c.occ)],['Погода',18,tempPart(o,c)]];
+  let t=p.reduce((s,x)=>s+x[2].v,0),cap=null;const oc=p[4][2].v,we=p[5][2].v,home=c.occ==='home';
+  if(oc<=7){t=Math.min(t,59);cap='Не подходит для '+OCC[c.occ].gen+', поэтому оценка не выше 59'}
+  else if(!home&&we<=6){t=Math.min(t,59);cap='Не по погоде, поэтому оценка не выше 59'}
+  else if(oc<=13){t=Math.min(t,79);cap='Для '+OCC[c.occ].gen+' подходит не полностью, поэтому оценка не выше 79'}
+  else if(!home&&we<=11){t=Math.min(t,79);cap='С погодой не всё гладко, поэтому оценка не выше 79'}
+  return{t,p,cap,inc:!o.dress&&!o.bottom}}
+function pairScore(a,b){const its=[a,b],x=vol(a),y=vol(b);
+  return colorPart(its).v+patPart(its).v+stylePart(its).v+(x===2&&y===2?4:(x===2&&y===0)||(x===0&&y===2)?10:7)}   // out of 60
+const GOOD=50;
+const verdict=t=>t>=90?'огонь':t>=80?'хорошо':t>=68?'нормально':'спорно';
+/* ---------- generator ---------- */
+const ctx=()=>({occ:S.occ,temp:S.temp});
+function pool(who,all){const m=mine(who).filter(i=>all||!S.never.includes(i.id));return{top:m.filter(i=>i.r.includes('s')),bottom:m.filter(i=>i.c==='bottom'),dress:m.filter(i=>i.c==='dress'),
+  layer:m.filter(i=>i.r.includes('o')),shoes:m.filter(i=>i.c==='shoes'),outer:m.filter(i=>i.c==='outer')}}
+function layerOK(l,base){
+  if(!l||!base||l.id===base.id||l.s===base.s)return false;
+  if(base.c!=='dress'&&!THIN.includes(base.s))return false;
+  if(base.w>3)return false;
+  if(l.s==='shirt'&&['polo','shirt','blouse'].includes(base.s))return false;
+  if(l.s==='vest'&&(base.c==='dress'||!['shirt','blouse','longsleeve','turtleneck','tshirt'].includes(base.s)))return false;
+  if(l.s==='cape'&&!(base.c==='dress'||base.s==='croptop'||base.s==='bodysuit'))return false;
+  if(base.c==='dress'&&(base.f-l.f>=2||/пиджак/.test(base.n.toLowerCase())))return false;
+  if(Math.abs(l.f-base.f)>2||(l.v.includes('sport')&&base.f>=3))return false;
+  return true}
+const recent=id=>{const d=Date.now()-2*864e5;return S.log.some(l=>l.t>d&&Object.values(l.o).includes(id))};
+function generate(who,mode,lock,cur){
+  const P=pool(who),c=ctx(),out=[];lock=lock||{};
+  const fix=(slot,list)=>lock[slot]&&cur&&cur[slot]&&BY[cur[slot]]?[BY[cur[slot]]]:list;
+  let bases;
+  if(mode==='dress')bases=fix('dress',P.dress).map(d=>({dress:d.id}));
+  else{const bs=P.bottom.length?fix('bottom',P.bottom):[null];bases=fix('top',P.top).flatMap(t=>bs.map(b=>({top:t.id,bottom:b?b.id:null})))}
+  for(const b of bases){const base=BY[b.dress||b.top];
+    const ls=lock.layer&&cur?[cur.layer?BY[cur.layer]:null]:[null].concat(P.layer.filter(l=>layerOK(l,base)));
+    for(const l of ls){if(l&&!layerOK(l,base))continue;const o=Object.assign({layer:l?l.id:null},b);
+      let s=score(o,c).t;if(coreOf(o).some(i=>recent(i.id)))s-=4;out.push({o,s})}}
+  out.sort((a,b)=>b.s-a.s);return out}
+function finish(o){const c=ctx(),P=pool(S.who),cur=S.cur[S.who];
+  if(S.lock.shoes&&cur)o.shoes=cur.shoes||null;
+  else{o.shoes=null;let best=null,bs=score(o,c).t-2;for(const i of P.shoes){const s=score(Object.assign({},o,{shoes:i.id}),c).t;if(s>=bs){bs=s;best=i.id}}o.shoes=best}
+  if(S.lock.outer&&cur)o.outer=cur.outer||null;
+  else{o.outer=null;if(P.outer.length&&c.occ!=='home'&&(c.temp==='cool'||c.temp==='cold')){const main=BY[o.dress||o.top];
+    o.outer=P.outer.slice().sort((a,b)=>aff(b.v,main.v)-aff(a.v,main.v)||Math.abs(a.f-main.f)-Math.abs(b.f-main.f))[0].id}}
+  return o}
+let tick=0;const last={};
+function roll(best){const who=S.who,list=generate(who,S.mode[who],S.lock,S.cur[who]);
+  tuckOverride=null;
+  if(!list.length){S.cur[who]=null;return false}
+  let pick=list[0];
+  if(!best){
+    const floor=Math.min(75,list[0].s-6),ok=list.filter(x=>x.s>=floor),dress=S.mode[who]==='dress';
+    const key=dress?(S.lock.dress?'layer':'dress'):S.lock.top?(S.lock.bottom?'layer':'bottom'):(!S.lock.bottom&&Math.random()<.4?'bottom':'top'),other=key==='top'?'bottom':key==='bottom'?'top':'layer';
+    const ids=[...new Set(ok.map(x=>x.o[key]||''))];
+    ids.sort((a,b)=>(last[a]||0)-(last[b]||0)||Math.random()-.5);
+    const mineL=ok.filter(x=>(x.o[key]||'')===ids[0]);
+    const p={hot:0,warm:.25,cool:.6,cold:.85}[S.temp],wantL=Math.random()<p;
+    let sub=mineL.filter(x=>!!x.o.layer===wantL);if(!sub.length||S.lock.layer)sub=mineL;
+    const seen={},five=[];for(const x of sub){const k2=x.o[other]||'';if(!seen[k2]){seen[k2]=1;five.push(x)}if(five.length===5)break}
+    const wts=five.map((x,i)=>(5-i)/(1+3*((last[x.o[other]]||0)>tick-12?1:0)));let r=Math.random()*wts.reduce((a,b)=>a+b,0);
+    pick=five[0];for(let i=0;i<five.length;i++){r-=wts[i];if(r<=0){pick=five[i];break}}}
+  if(!best&&pick.o.layer&&!S.lock.layer){const alt=list.filter(x=>x.o.layer&&x.o.top===pick.o.top&&x.o.bottom===pick.o.bottom&&x.o.dress===pick.o.dress&&x.s>=pick.s-5);
+    alt.sort((a,b)=>(last[a.o.layer]||0)-(last[b.o.layer]||0)||b.s-a.s);if(alt.length)pick=alt[0]}
+  tick++;Object.values(pick.o).forEach(id=>{if(id)last[id]=tick});
+  S.cur[who]=finish(Object.assign({},pick.o));save();return true}
+function bestSwap(o){const c=ctx(),base=score(o,c).t,P=pool(S.who);let best=null;
+  for(const k of o.dress?['dress','layer']:['top','bottom','layer']){if(S.lock[k])continue;const main=BY[o.dress||o.top];
+    for(const i of (k==='layer'?P.layer.filter(l=>layerOK(l,main)):P[k])){if(i.id===o[k])continue;const n=Object.assign({},o,{[k]:i.id});
+      if(k!=='layer'&&n.layer&&!layerOK(BY[n.layer],BY[n.dress||n.top]))continue;
+      const g=score(n,c).t-base;if(!best||g>best.g)best={k,id:i.id,g}}}
+  return best&&best.g>=4?best:null}
+/* ---------- drawing an outfit ---------- */
+function boxOf(it,open){
+  const a=open&&it.alt&&it.alt.find(x=>x.t==='open'),img=src(it,a&&a.id),pd=a?a.pd:it.pd;
+  const m=MED[it.c+'|'+it.s]||MED[it.c]||MED.top,k=it.o==='him'?1.14:1,sane=pd&&pd[3]>m.h*.45&&pd[3]<m.h*1.9&&pd[2]>m.w*.45&&pd[2]<m.w*2.1;
+  if(it.o==='her'&&sane&&!it.sil&&!it.photo){
+    if(a&&it.pd){const f=it.pd[3]/pd[3];if(Math.abs(f-1)>.12)return{x:pd[0]*f,y:it.pd[1],w:pd[2]*f,h:it.pd[3],src:img}}
+    return{x:pd[0],y:pd[1],w:pd[2],h:pd[3],src:img}}
+  if(it.sil||it.photo){const w=m.w*k*(it.c==='shoes'?(it.photo?2.2:1):1.04),h=it.photo&&it.ar?Math.min(w*it.ar,m.h*k*1.3):it.c==='shoes'?w*.62:m.h*k;return{x:-w/2,y:m.y,w,h,src:img,photo:!!it.photo,fill:1}}
+  const ar=(a?a.ih/a.iw:it.ih/it.iw);let w=m.w*k,h=w*ar;if(h>m.h*k*1.25){h=m.h*k*1.25;w=h/ar}
+  return{x:-w/2,y:m.y,w,h,src:img}}
+function layout(o){const g=k=>o[k]&&BY[o[k]],L=[],put=(b,it,z)=>{b.z=z;b.id=it.id;b.n=it.n;L.push(b);return b};
+  const t=g('top'),bt=g('bottom'),d=g('dress'),l=g('layer'),sh=g('shoes'),ou=g('outer');let tuck=false,canTuck=false;
+  const B={};if(t)B.t=boxOf(t);if(bt)B.b=boxOf(bt);if(d)B.d=boxOf(d);
+  if(B.t&&B.b){const cover=(B.t.y+B.t.h-B.b.y)/B.b.h;canTuck=cover>.12&&t.s!=='bodysuit';tuck=t.s==='bodysuit'||(cover>.45&&THIN.includes(t.s)&&vol(t)<2&&(bt.s==='skirt'||bt.s==='shorts'));if(tuckOverride!=null&&canTuck)tuck=tuckOverride}
+  if(B.b)put(B.b,bt,tuck?3:2);if(B.t)put(B.t,t,tuck?2:3);if(B.d)put(B.d,d,3);
+  if(l){const open=!!(l.alt&&l.alt.some(x=>x.t==='open')),b=boxOf(l,open);
+    if(open)put(b,l,5);else{b.x+=b.w*.52;b.y-=.08;b.rot=7;put(b,l,1)}}
+  if(ou){const b=boxOf(ou);b.x-=b.w*.6;b.rot=-7;put(b,ou,0)}
+  if(sh){const floor=Math.max(3.4,...L.filter(b=>b.z>=2).map(b=>b.y+b.h)),b=boxOf(sh);b.y=floor+.05;
+    if(sh.sil){b.x=.06;put(b,sh,2);put(Object.assign({},b,{x:-b.w-.06,flip:1}),sh,2)}else put(b,sh,2)}
+  return{L,tuck,canTuck}}
+function doll(o){const {L,tuck,canTuck}=layout(o);
+  if(!L.length)return{html:'<div class="doll"></div>'};
+  const x0=Math.min(...L.map(b=>b.x))-.15,x1=Math.max(...L.map(b=>b.x+b.w))+.15,y0=Math.min(...L.map(b=>b.y))-.2,y1=Math.max(...L.map(b=>b.y+b.h))+.2;
+  const bw=x1-x0,bh=y1-y0,AR=1/1.12,k=Math.min(1/bw,1/(AR*bh));
+  const html='<div class="doll">'+L.map(b=>`<img class="st${b.photo?' photo':''}" alt="${esc(b.n)}" data-act="item" data-id="${b.id}" src="${b.src}" style="z-index:${b.z};left:${(((b.x-x0)*k+(1-bw*k)/2)*100).toFixed(2)}%;top:${(((b.y-y0)*k*AR+(1-bh*k*AR)/2)*100).toFixed(2)}%;width:${(b.w*k*100).toFixed(2)}%;${b.fill?`height:${(b.h*k*AR*100).toFixed(2)}%;`:''}${b.rot||b.flip?`transform:${b.flip?'scaleX(-1) ':''}${b.rot?`rotate(${b.rot}deg)`:''};`:''}">`).join('')+'</div>';
+  return{html,tuck,canTuck}}
+const plainDoll=o=>doll(o).html.replace(/ data-act="item" data-id="[^"]*"/g,'');
+/* ---------- views ---------- */
+const view=$('#view'),mini=$('#mini');let io=null;
+const opts=(dict,cur)=>Object.entries(dict).map(([k,v])=>`<option value="${k}"${k===cur?' selected':''}>${v.ru}</option>`).join('');
+const validCur=o=>o&&coreOf(o).length&&Object.values(o).every(id=>!id||(BY[id]&&!S.hidden.includes(id)&&BY[id].o===S.who));
+function vLook(){
+  const who=S.who,P=pool(who);
+  if(!P.top.length&&!P.dress.length){view.innerHTML='<p class="empty">В этом шкафу пока пусто. Добавь вещи во вкладке «Шкаф».</p>';mini.classList.remove('on');return}
+  if(S.mode[who]==='dress'&&!P.dress.length)S.mode[who]='set';
+  if(S.mode[who]==='set'&&!P.top.length)S.mode[who]='dress';
+  let o=S.cur[who];
+  if(!validCur(o)||(S.mode[who]==='dress')!==!!o.dress){S.lock={};S.cur[who]=null;roll(false);o=S.cur[who]}
+  if(!o){view.innerHTML='<p class="empty">Не из чего собрать образ. Добавь вещи во вкладке «Шкаф».</p>';return}
+  const sc=score(o,ctx()),tip=sc.inc?null:bestSwap(o),D=doll(o);
+  const strips=(o.dress?['layer','dress','shoes','outer']:['layer','top','bottom','shoes','outer']).map(k=>stripHTML(k,o,P)).join('');
+  const worn=S.log.some(l=>l.d===today()&&l.w===who&&JSON.stringify(l.o)===JSON.stringify(o));
+  const isSaved=S.saved.some(l=>l.w===who&&JSON.stringify(l.o)===JSON.stringify(o));
+  const stamp=sc.inc?`<b>?</b><span>нет низа</span>`:`<b>${sc.t}</b><span>${verdict(sc.t)}</span>`;
+  view.innerHTML=`
+  <div class="ctl">
+    <div class="sel"><label for="s-occ">Куда</label><select id="s-occ" data-set="occ">${opts(OCC,S.occ)}</select></div>
+    <div class="sel"><label for="s-temp">Погода</label><select id="s-temp" data-set="temp">${opts(TEMP,S.temp)}</select></div>
+    ${P.dress.length&&P.top.length?`<div class="sel"><label for="s-mode">Что</label><select id="s-mode" data-mode="1">${opts(MODE,S.mode[who])}</select></div>`:''}
+  </div>
+  <div class="stage" id="stage">${D.html}
+    <div class="stamp" id="stamp" aria-label="Оценка образа">${stamp}</div>
+    ${D.canTuck?`<div class="tuck"><button class="mini-btn" data-act="tuck" aria-pressed="${D.tuck}">${D.tuck?'Заправлено':'Заправить'}</button></div>`:''}
+  </div>
+  <div class="pieces" aria-label="Из чего состоит образ">${itemsOf(o).map(i=>`<button class="piece" data-act="item" data-id="${i.id}">${thumb(i)}<span>${esc(i.n)}</span></button>`).join('')}</div>
+  ${sc.inc?`<div class="warn">В шкафу ${who==='him'?'Влада':'Яны'} нет ни одного низа, поэтому образ не собрать и оценки нет. Отметь, что у тебя есть — вещь появится силуэтом, фото не нужно.
+    <div class="row" style="margin-top:9px">${[['jeans','denim','Синие джинсы'],['trousers','black','Чёрные брюки'],['trousers','beige','Бежевые чиносы'],['shorts','beige','Шорты'],['sneakers','white','Белые кеды'],['boots','black','Чёрные ботинки']].map(([pk,col,t])=>`<button class="pill" data-act="quick" data-pk="${pk}" data-col="${col}" data-n="${t}">+ ${t}</button>`).join('')}</div></div>`:''}
+  <div class="acts">
+    <button class="btn pri" data-act="shuffle">Другой образ</button>
+    <button class="btn" data-act="best">Лучший по оценке</button>
+    <button class="btn${isSaved?' done':''}" data-act="keep" aria-pressed="${isSaved}">${isSaved?'В избранном':'В избранное'}</button>
+    <button class="btn${worn?' done':''}" data-act="wear" aria-pressed="${worn}">${worn?'Надето сегодня':'Надеваю сегодня'}</button>
+  </div>
+  ${strips}
+  ${sc.inc?'':`<section class="card"><h2>Почему ${sc.t} из 100</h2>
+    ${sc.p.map(([n,max,r])=>`<div class="bar"><span>${n}</span><div class="tr"><u style="width:${r.v/max*100}%"></u></div><b>${r.v}/${max}</b><div class="note">${esc(r.n)}</div></div>`).join('')}
+    ${sc.cap?`<p style="margin-top:10px;font-weight:700">${sc.cap}.</p>`:''}
+    ${tip?`<button class="tip" data-act="swap" data-slot="${tip.k}" data-id="${tip.id}">Как улучшить: замени ${low(SLOT[tip.k])} на «${esc(BY[tip.id].n)}» — будет <b>+${tip.g}</b></button>`:''}
+  </section>`}`;
+  mini.innerHTML=plainDoll(o)+(sc.inc?'':`<b>${sc.t}</b>`);
+  if(io)io.disconnect();
+  if('IntersectionObserver' in window){io=new IntersectionObserver(es=>mini.classList.toggle('on',!es[0].isIntersecting&&tab()==='look'),{threshold:.15});io.observe($('#stage'))}
+}
+function stripHTML(k,o,P){
+  const c=ctx(),main=BY[o.dress||o.top];let list=P[k];
+  if(k==='layer')list=list.filter(l=>layerOK(l,main));
+  if(!list.length)return '';
+  const inc=!o.dress&&!o.bottom&&k!=='bottom';
+  const rows=list.map(i=>({i,s:score(Object.assign({},o,{[k]:i.id}),c).t})).sort((a,b)=>b.s-a.s);
+  return `<div class="slot"><div class="slot-h"><h3>${SLOT[k]}</h3><button class="mini-btn" data-act="lock" data-slot="${k}" aria-pressed="${!!S.lock[k]}">${S.lock[k]?'Закреплено':'Закрепить'}</button></div>
+  <div class="strip" data-strip="${k}">${NONE[k]?`<button class="chip none${!o[k]?' sel':''}" data-act="pick" data-slot="${k}" data-id="">${NONE[k]}</button>`:''}
+  ${rows.map(r=>`<button class="chip${o[k]===r.i.id?' sel':''}" data-act="pick" data-slot="${k}" data-id="${r.i.id}" aria-label="${esc(r.i.n)}">${thumb(r.i)}${inc?'':`<i>${r.s}</i>`}</button>`).join('')}</div></div>`}
+function vCloset(){
+  const all=mine(),cats=CATS.filter(([k])=>k==='all'||all.some(i=>i.c===k));
+  let list=all.filter(i=>S.filt==='all'||i.c===S.filt);
+  const cols=[...new Set(list.map(i=>i.col))];
+  if(S.fcol&&!cols.includes(S.fcol))S.fcol=null;
+  if(S.fcol)list=list.filter(i=>i.col===S.fcol);
+  const hid=S.hidden.filter(id=>BY[id]&&BY[id].o===S.who);
+  view.innerHTML=`<div class="row">${cats.map(([k,ru])=>`<button class="pill" data-act="filt" data-v="${k}" aria-pressed="${S.filt===k}">${ru}</button>`).join('')}</div>
+  <div class="row" style="margin-top:8px">${cols.map(k=>`<button class="dot" data-act="fcol" data-v="${k}" aria-pressed="${S.fcol===k}" aria-label="${COL[k].ru}" title="${COL[k].ru}" style="background:${COL[k].hex}"></button>`).join('')}</div>
+  <p class="count">${list.length} ${plural(list.length,'вещь','вещи','вещей')}${S.fcol?', цвет: '+COL[S.fcol].ru:''}</p>
+  <div class="grid"><button class="cell add" data-act="add"><div class="ph"></div><span>Добавить вещь</span></button>
+  ${list.map(i=>`<button class="cell" data-act="item" data-id="${i.id}"><div class="ph">${thumb(i)}</div><span>${esc(i.n)}</span></button>`).join('')}</div>
+  ${hid.length?`<section class="card"><h2>Убрано из шкафа</h2>${hid.map(id=>`<div class="li">${thumb(BY[id])}<div>${esc(BY[id].n)}</div><button class="mini-btn go" data-act="restore" data-id="${id}">Вернуть</button></div>`).join('')}</section>`:''}`;
+}
+function vSaved(){
+  const ok=l=>l.w===S.who&&Object.values(l.o).every(id=>!id||(BY[id]&&!S.hidden.includes(id)));
+  const looks=S.saved.filter(ok),log=S.log.filter(ok).slice(-14).reverse(),gone=S.saved.filter(l=>l.w===S.who&&!ok(l)).length;
+  if(!looks.length&&!log.length&&!gone){view.innerHTML='<p class="empty">Здесь появятся образы, которые ты добавишь в избранное, и то, что уже надевалось. Собери первый во вкладке «Подбор».</p>';return}
+  const cardL=(l,i,kind)=>{const s=score(l.o,{occ:l.occ,temp:l.temp});return `<div class="look">${s.inc?'':`<span class="sc">${s.t}</span>`}<button data-act="open" data-kind="${kind}" data-i="${i}" style="display:block;width:100%" aria-label="Открыть образ: ${esc(coreOf(l.o).map(x=>x.n).join(', '))}">${plainDoll(l.o)}</button>
+    <div class="meta"><span>${kind==='log'?fmt(l.d)+', ':''}${low(OCC[l.occ].ru)}</span><button data-act="${kind==='saved'?'unsave':'unlog'}" data-i="${i}">Удалить</button></div></div>`};
+  view.innerHTML=(looks.length?`<h2 class="sub">Избранные образы</h2><div class="looks">${S.saved.map((l,i)=>looks.includes(l)?cardL(l,i,'saved'):'').join('')}</div>`:'')+
+   (gone?`<p style="font-size:13px;margin:10px 0 0">Скрыто образов: ${gone} — в них есть вещи, убранные из шкафа.</p>`:'')+
+   (log.length?`<h2 class="sub">Что надевалось</h2><div class="looks">${log.map(l=>cardL(l,S.log.indexOf(l),'log')).join('')}</div>`:'');
+}
+const BASE={her:[['Белая футболка',i=>i.s==='tshirt'&&['white','cream'].includes(i.col)&&i.p==='solid','tee','white'],['Чёрный базовый топ',i=>['tshirt','croptop','longsleeve'].includes(i.s)&&i.col==='black'&&i.f<=3,'tee','black'],
+ ['Белая рубашка',i=>i.s==='shirt'&&i.col==='white','shirt','white'],['Водолазка',i=>i.s==='turtleneck','sweater','black'],['Спокойный свитер',i=>i.s==='sweater'&&cls(i.col)==='n'&&i.p==='solid','sweater','cream'],
+ ['Кардиган',i=>i.s==='cardigan','cardigan','beige'],['Жакет',i=>i.s==='blazer','cardigan','black'],['Синие джинсы',i=>i.s==='jeans'&&i.col==='denim','jeans','denim'],
+ ['Чёрные брюки',i=>i.s==='trousers'&&i.col==='black'&&i.f>=3&&!/леггинс/.test(i.n),'trousers','black'],['Юбка-миди спокойного цвета',i=>i.s==='skirt'&&cls(i.col)!=='a'&&i.p==='solid'&&!/мини/.test(i.n),'skirt','black'],
+ ['Маленькое чёрное платье',i=>i.c==='dress'&&i.s==='dress'&&i.col==='black'&&!/макси|бархат/.test(i.n),'dress','black'],['Кеды или кроссовки',i=>i.s==='sneakers','sneakers','white'],['Ботинки на холод',i=>i.s==='boots','boots','black'],
+ ['Туфли на выход',i=>i.s==='heels','heels','black'],['Пальто или тёплая куртка',i=>i.c==='outer','coat','beige']],
+ him:[['Белая футболка',i=>i.s==='tshirt'&&i.col==='white'&&i.p==='solid','tee','white'],['Чёрная футболка без рисунка',i=>i.s==='tshirt'&&i.col==='black'&&i.p==='solid','tee','black'],
+ ['Серая футболка',i=>i.s==='tshirt'&&i.col==='gray','tee','gray'],['Светлая рубашка без рисунка',i=>i.s==='shirt'&&['white','lightblue'].includes(i.col)&&i.p==='solid','shirt','white'],['Поло',i=>i.s==='polo','tee','navy'],
+ ['Свитер',i=>i.s==='sweater','sweater','gray'],['Кардиган',i=>i.s==='cardigan','cardigan','gray'],['Худи',i=>i.s==='hoodie','sweater','gray'],['Лёгкая куртка',i=>i.s==='jacket','cardigan','black'],
+ ['Тёмные джинсы',i=>i.s==='jeans','jeans','denim'],['Светлые чиносы',i=>i.s==='trousers'&&['beige','cream','camel'].includes(i.col),'trousers','beige'],['Чёрные брюки',i=>i.s==='trousers'&&i.col==='black','trousers','black'],
+ ['Шорты',i=>i.s==='shorts','shorts','beige'],['Кеды или кроссовки',i=>i.s==='sneakers','sneakers','white'],['Ботинки',i=>i.s==='boots','boots','brown'],['Пальто или тёплая куртка',i=>i.c==='outer','coat','black']]};
+function virt(pk,col){const p=PRESET[pk];return{id:'_v',o:S.who,c:p.c,s:p.s,n:p.ru,col,p:'solid',f:p.f,w:p.w,v:p.v,r:p.r,sil:p.sil}}
+function mates(it,P){const other=it.c==='bottom'?P.top:it.r.includes('s')?P.bottom:null;return other&&other.length?other.map(x=>({x,s:pairScore(it,x)})).filter(m=>m.s>=GOOD).sort((a,b)=>b.s-a.s).map(m=>m.x):null}
+const plain=i=>(/базов/.test(i.n)?0:1)*100+i.n.length;
+function vAudit(){
+  const m=mine(),P=pool(S.who),g=S.who==='her',winter=[9,10,11,0,1,2,3].includes(new Date().getMonth());
+  if(!m.length){view.innerHTML='<p class="empty">Добавь вещи, и здесь появится разбор гардероба.</p>';return}
+  let pairs=0;for(const t of P.top)for(const b of P.bottom)if(pairScore(t,b)>=GOOD)pairs++;
+  const total=P.top.length*P.bottom.length,nt=P.top.length,nb=P.bottom.length;
+  const base=BASE[S.who].map(([t,q,pk,col])=>{const has=m.filter(q).sort((a,b)=>plain(a)-plain(b))[0];let unlock=null;if(!has){const r=mates(virt(pk,col),P);unlock=r?r.length:null}return{t,has,pk,col,unlock,late:winter&&PRESET[pk].summer}});
+  const miss=base.filter(b=>!b.has).sort((a,b)=>(a.late?1:0)-(b.late?1:0)||(b.unlock||0)-(a.unlock||0));
+  const fam={};m.forEach(i=>fam[i.col]=(fam[i.col]||0)+1);const fl=Object.entries(fam).sort((a,b)=>b[1]-a[1]);
+  const calm=m.filter(i=>cls(i.col)!=='a'&&['solid','stripe','check','dots'].includes(i.p)).length,share=calm/m.length;
+  const combos=m.filter(i=>i.c==='bottom'||i.r.includes('s')).map(i=>({i,n:(mates(i,P)||[]).length,of:i.c==='bottom'?nt:nb})).filter(x=>x.of);
+  const lone=combos.filter(x=>x.n<=Math.max(1,x.of*.1)).sort((a,b)=>a.n/a.of-b.n/b.of).slice(0,5);
+  const hero=combos.filter(x=>x.i.c==='bottom'&&x.n).sort((a,b)=>b.n-a.n).slice(0,3);
+  const dup={};m.filter(i=>i.p==='solid'&&i.c!=='dress'&&!i.custom).forEach(i=>{const k=i.s+'|'+i.col;(dup[k]=dup[k]||[]).push(i)});
+  const dups=Object.entries(dup).filter(([,a])=>a.length>=3).sort((a,b)=>b[1].length-a[1].length);
+  const cov=nb||P.dress.length?Object.keys(OCC).map(k=>{let n=0;const c={occ:k,temp:'warm'};for(const t of P.top)for(const b of P.bottom)if(score({top:t.id,bottom:b.id},c).t>=80)n++;for(const d of P.dress)if(score({dress:d.id},c).t>=80)n++;return{k,n}}):[];
+  const cmax=Math.max(1,...cov.map(c=>c.n)),weak=cov.filter(c=>c.n<Math.max(3,cmax*.08));
+  const worn=new Set(S.log.filter(l=>l.w===S.who).flatMap(l=>Object.values(l.o))),nlog=S.log.filter(l=>l.w===S.who).length;
+  const warmN=m.filter(i=>i.w>=3).length,r=nb?Math.round(nt/nb):0;
+  const skew=!nb?`Низ не добавлен вообще, поэтому ${nt} ${plural(nt,'вещь','вещи','вещей')} на верх пока не с чем носить. Это первое, что стоит добавить.`:nt/nb>3?`На один низ приходится ${r} ${plural(r,'верх','верха','верхов')}. Удобнее, когда их 2–3: новый низ даст больше образов, чем ещё один верх.`:`Верха и низа в хорошей пропорции: ${nt} к ${nb}.`;
+  const li=(mk,c,t,sub,btn)=>`<div class="li"><span class="mk ${c}">${mk}</span><div>${t}${sub?`<small>${sub}</small>`:''}</div>${btn||''}</div>`;
+  const row=x=>`<button class="li" style="width:100%;text-align:left" data-act="item" data-id="${x.i.id}">${thumb(x.i)}<div>${esc(x.i.n)}<small>${x.n?`${x.n} ${plural(x.n,'удачная пара','удачные пары','удачных пар')} из ${x.of}`:'ни одной удачной пары'}</small></div></button>`;
+  const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+  view.innerHTML=`
+  <section class="card"><h2>${g?'Шкаф Яны':'Шкаф Влада'}</h2>
+    <div class="big">${m.length}</div><p style="margin:2px 0 10px">${plural(m.length,'вещь','вещи','вещей')} в приложении${P.dress.length?`, из них ${P.dress.length} ${plural(P.dress.length,'платье','платья','платьев')}`:''}</p>
+    ${total?`<div class="big">${pairs}</div><p style="margin:2px 0 10px">${plural(pairs,'удачная пара','удачные пары','удачных пар')} «верх + низ» из ${total} возможных</p>`:''}
+    <p>${skew}</p></section>
+  <section class="card"><h2>Чего нет в приложении</h2>
+    <p style="margin-bottom:6px;opacity:.8;font-size:13px">Базовые вещи, которых нет среди фото. Если вещь на самом деле есть — добавь её, фото не обязательно.</p>
+    ${miss.length?miss.map(b=>li('!','n',b.t,b.late?'пригодится летом':b.unlock?`даст ${b.unlock} ${plural(b.unlock,'удачную пару','удачные пары','удачных пар')} с тем, что уже есть`:PRESET[b.pk].c==='shoes'||PRESET[b.pk].c==='outer'?'без этого образ не закончен':'базовая вещь',`<button class="mini-btn go" data-act="add" data-pk="${b.pk}" data-col="${b.col}">Добавить</button>`)).join(''):'<p>База закрыта полностью.</p>'}
+    ${base.filter(b=>b.has).map(b=>li('✓','y',b.t,esc(b.has.n))).join('')}</section>
+  ${cov.length?`<section class="card"><h2>На что хватает образов</h2><p style="margin-bottom:8px;opacity:.8;font-size:13px">Сколько сочетаний получают 80 и выше для каждого повода.</p>
+    ${cov.map(c=>`<div class="cov${weak.includes(c)?' low':''}"><span>${OCC[c.k].ru}</span><div class="tr"><u style="width:${Math.max(2,c.n/cmax*100)}%"></u></div><b>${c.n}</b></div>`).join('')}
+    ${weak.length?`<p style="margin-top:8px">Слабое место: ${weak.map(c=>low(OCC[c.k].ru)).join(', ')}. Здесь новая вещь даст больше всего.</p>`:''}</section>`:''}
+  <section class="card"><h2>Цвета и сезон</h2><div class="pal">${fl.map(([k,n])=>`<u style="width:${n/m.length*100}%;background:${COL[k].hex}"></u>`).join('')}</div>
+    <div class="legend">${fl.slice(0,8).map(([k,n])=>`<span><u style="background:${COL[k].hex}"></u>${COL[k].ru} ${n}</span>`).join('')}</div>
+    <p style="margin-top:10px">${Math.round(share*100)}% шкафа — спокойные вещи без яркого цвета и крупного принта. ${share>.8?'Запас для одного-двух ярких акцентов есть.':share<.55?'Ярких и пёстрых вещей много: им нужна спокойная пара.':'Хороший баланс базы и акцентов.'}</p>
+    <p style="margin-top:8px">Тёплых вещей ${warmN} из ${m.length}${warmN/m.length<.25?': для холодного сезона маловато.':'.'}</p></section>
+  ${hero.length?`<section class="card"><h2>На чём держится шкаф</h2>${hero.map(row).join('')}</section>`:''}
+  ${lone.length?`<section class="card"><h2>Вещи-одиночки</h2><p style="margin-bottom:6px;font-size:13px;opacity:.8">Им почти не с чем сочетаться. Либо подобрать пару, либо отпустить.</p>${lone.map(row).join('')}</section>`:''}
+  ${dups.length?`<section class="card"><h2>Похожие вещи</h2>${dups.map(([,a])=>li(a.length,'',`${cap(COL[a[0].col].pl)} ${SUB[a[0].s][1]}: ${a.length}`,'Ещё одна такая вряд ли нужна')).join('')}</section>`:''}
+  <section class="card"><h2>Что не носится</h2><p>${nlog>=5?`${m.filter(i=>!worn.has(i.id)).length} из ${m.length} вещей ни разу не попали в отмеченные образы.`:'Отмечай «Надеваю сегодня» — после пяти отметок здесь появится, сколько вещей висит без дела.'}</p></section>
+  <section class="card"><h2>Копия данных</h2><p style="margin-bottom:8px">Избранное, отметки и добавленные вещи хранятся только в этом телефоне и могут пропасть, если долго не открывать приложение. Скопируй копию в заметки; чтобы перенести на другой телефон — вставь её там в это поле и нажми «Восстановить».</p>
+    <textarea id="bk" rows="3" aria-label="Копия данных" style="width:100%;border:2px solid var(--ink);border-radius:12px;padding:8px;font:12px monospace"></textarea>
+    <div class="acts" style="margin:8px 0 0"><button class="btn" data-act="copy">Скопировать копию</button><button class="btn" data-act="paste">Восстановить</button></div></section>`;
+}
+/* ---------- sheets ---------- */
+const sheet=$('#sheet');let lastFocus=null;
+function openSheet(html,label){if(!sheet.classList.contains('on'))lastFocus=document.activeElement;sheet.setAttribute('aria-label',label);sheet.innerHTML='<div class="sh">'+html+'</div>';sheet.classList.add('on');document.body.classList.add('lock');const x=$('.x',sheet);if(x)x.focus()}
+function closeSheet(){if(!sheet.classList.contains('on'))return;sheet.classList.remove('on');document.body.classList.remove('lock');sheet.innerHTML='';if(lastFocus&&document.contains(lastFocus))lastFocus.focus()}
+function itemSheet(id,alt){const i=BY[id];if(!i)return;const P=pool(i.o,1),mt=mates(i,P),cnt=S.log.filter(l=>Object.values(l.o).includes(id)),last=cnt.length?cnt[cnt.length-1].d:null;
+  const views=[{id:null,t:'Основной вид'}].concat((i.alt||[]).map(a=>({id:a.id,t:a.t==='open'?'Расстёгнуто':'Сзади'})));
+  const cpw=i.price&&cnt.length?Math.round(i.price/cnt.length):null;
+  openSheet(`<div class="hero"><img alt="${esc(i.n)}"${i.photo?' style="border-radius:12px"':''} src="${src(i,alt)}"><button class="x" data-act="close" aria-label="Закрыть">✕</button></div>
+  ${views.length>1?`<div class="row" style="margin-bottom:10px">${views.map(v=>`<button class="pill" data-act="item" data-id="${id}" data-alt="${v.id||''}" aria-pressed="${(v.id||null)===(alt||null)}">${v.t}</button>`).join('')}</div>`:''}
+  <h2>${esc(i.n)}</h2>
+  <div class="tags"><span class="tag">${(SUB[i.s]||[i.s])[0]}</span><span class="tag">${COL[i.col].ru}</span><span class="tag">${PAT[i.p]}</span><span class="tag">${FORM[i.f]}</span><span class="tag">${WARM[i.w]}</span>${i.v.map(v=>`<span class="tag">${VIBE[v]||v}</span>`).join('')}</div>
+  <p style="margin:0 0 4px;font-size:14px">${cnt.length?`Надето ${cnt.length} ${plural(cnt.length,'раз','раза','раз')}, последний раз ${fmt(last)}.`:'Пока ни разу не отмечено как надетое.'}${i.price?` Цена ${i.price} ₽${cpw?`, одна носка — ${cpw} ₽.`:'.'}`:''}</p>
+  ${mt?`<h3>С чем носить${mt.length?`: ${mt.length} ${plural(mt.length,'вариант','варианта','вариантов')}`:''}</h3>${mt.length?`<div class="mates">${mt.slice(0,12).map(x=>`<button data-act="pair" data-a="${id}" data-b="${x.id}" aria-label="${esc(x.n)}">${thumb(x)}</button>`).join('')}</div>`:'<p style="font-size:14px;margin:0">Удачной пары в шкафу пока нет.</p>'}`:''}
+  <div class="acts" style="margin-top:16px"><button class="btn pri wide" data-act="build" data-id="${id}">Собрать образ с этой вещью</button>
+  <button class="btn" data-act="edit" data-id="${id}">Исправить</button><button class="btn" data-act="hide" data-id="${id}">${i.custom?'Удалить':'Убрать из шкафа'}</button>
+  <button class="btn wide" data-act="never" data-id="${id}" aria-pressed="${S.never.includes(id)}">${S.never.includes(id)?'Снова предлагать в образах':'Не предлагать в образах'}</button></div>`,i.n)}
+const swatches=cur=>Object.entries(COL).filter(([k])=>k!=='animal').map(([k,c])=>`<button type="button" class="dot" data-act="acol" data-v="${k}" aria-pressed="${k===cur}" aria-label="${c.ru}" title="${c.ru}" style="background:${c.hex}"></button>`).join('');
+const head=t=>`<div style="position:relative;min-height:44px"><h2 style="padding:10px 50px 0 0">${t}</h2><button class="x" style="top:-4px;right:-4px" data-act="close" aria-label="Закрыть">✕</button></div>`;
+function addSheet(pk,col){
+  openSheet(`${head('Добавить вещь')}
+  ${pk?'':`<button class="btn pri" style="width:100%;margin-bottom:8px" data-act="shot">Сфотографировать вещь</button>
+  <p style="margin:0 0 16px;font-size:13px;opacity:.8">Приложение покажет, как встать, и проверит кадр.</p><h3 style="margin-top:0">Или без фото</h3>`}
+  <p style="margin:0 0 12px;font-size:14px">Достаточно типа и цвета: вещь сразу начнёт участвовать в образах в виде силуэта.</p>
+  <form id="addf"><label class="field">Что это<select name="pk">${Object.entries(PRESET).map(([k,p])=>`<option value="${k}"${k===pk?' selected':''}>${p.ru}</option>`).join('')}</select></label>
+  <div class="field">Цвет<div class="sw">${swatches(col||'')}</div><input type="hidden" name="col" value="${col||''}"></div><p class="err" id="colerr">Выбери цвет</p>
+  <label class="field">Рисунок<select name="p">${Object.entries(PAT).filter(([k])=>k!=='animal').map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select></label>
+  <label class="field">Название (необязательно)<input type="text" name="n" maxlength="40" placeholder="Например: любимые джинсы"></label>
+  <button class="btn pri" style="width:100%" type="submit">Добавить в шкаф ${S.who==='her'?'Яны':'Влада'}</button></form>`,'Добавить вещь')}
+/* ---------- add by photo: reference frame, check, tags ---------- */
+const SHOT={top:{ru:'Верх',subs:['tshirt','croptop','blouse','shirt','polo','longsleeve','turtleneck','bodysuit','sweater','sweatshirt','hoodie','vest'],pk:'tee',
+   tips:['Телефон на уровне груди, в 2,5–3 метрах. Не снизу и не сверху','В кадре голова и вся вещь, по краям остаётся запас','Руки чуть в стороны, волосы убраны назад','Снизу — облегающее однотонное другого цвета, чем сама вещь']},
+ layer:{ru:'Второй слой',subs:['cardigan','jacket','blazer','shirt','hoodie','vest','cape'],pk:'cardigan',
+   tips:['Телефон на уровне груди, в 2,5–3 метрах','В кадре голова и вся вещь вместе с рукавами','Застёгнутую снимай как обычный верх','Расстёгнутую — поверх яркой однотонной футболки, которой нет в шкафу']},
+ bottom:{ru:'Низ',subs:['jeans','trousers','leggings','shorts','skirt'],pk:'jeans',
+   tips:['Телефон на уровне пояса, в 3 метрах','В кадре всё от головы до пола','Сверху — короткий облегающий топ другого цвета, пояс виден целиком','Ноги на ширине бёдер, руки не закрывают бёдра']},
+ dress:{ru:'Платье',subs:['dress','jumpsuit'],pk:'dress',
+   tips:['Телефон на уровне груди, в 3 метрах','В кадре всё от головы до края подола','Руки чуть в стороны, волосы убраны назад','Фон светлее или темнее платья, без пёстрых вещей за спиной']},
+ shoes:{ru:'Обувь',subs:['sneakers','boots','heels'],pk:'sneakers',
+   tips:['Поставь пару на пол на однотонный фон','Снимай сбоку и чуть сверху, с метра','Обе туфли в кадре целиком, с запасом по краям','Свет спереди, без резкой тени']},
+ outer:{ru:'Пальто, куртка',subs:['coat','jacket'],pk:'coat',
+   tips:['Телефон на уровне груди, в 3 метрах','В кадре голова и вся вещь до нижнего края','Застегни вещь, руки чуть в стороны','Под низ — однотонное другого цвета']}};
+let shot=null,aiOff=false,sampleP=null;
+const getSample=()=>sampleP||(sampleP=(window.claude&&window.claude.use?window.claude.use('sample'):Promise.resolve(null)).catch(()=>null));
+function refSVG(k){const ink='#1c1740',pop='#ffe45c',g=(d,x,y,sc,on)=>`<path d="${d}" transform="translate(${x} ${y}) scale(${sc})" fill="${on?pop:'none'}" stroke="${ink}" stroke-width="${on?2.2/sc:1.4/sc}" ${on?'':'stroke-dasharray="3 3"'} stroke-linejoin="round"/>`;
+  let body;
+  if(k==='shoes')body=g(SIL.shoe.d,16,104,.42,1)+g(SIL.shoe.d,62,104,.42,1)+`<path d="M8 128h104" stroke="${ink}" stroke-width="1.5"/>`;
+  else{const head=`<circle cx="60" cy="24" r="9" fill="none" stroke="${ink}" stroke-width="1.6"/><path d="M46 146h10M64 146h10" stroke="${ink}" stroke-width="3" stroke-linecap="round"/>`;
+    body=head+(k==='dress'?g(SIL.dress.d,28,34,.92,1):g(SIL.pants.d,41,76,.76-(k==='bottom'?0:.02),k==='bottom')+g(SIL.long.d,25,33,.7,k!=='bottom'))}
+  return `<svg viewBox="0 0 120 160" role="img" aria-label="Как должен выглядеть кадр"><rect x="3" y="3" width="114" height="154" rx="12" fill="#fff" stroke="${ink}" stroke-width="2.5"/>
+  <path d="M12 22V12h10M98 12h10v10M108 138v10H98M22 148H12v-10" fill="none" stroke="${ink}" stroke-width="2" stroke-linecap="round"/>${body}</svg>`}
+function shotSheet(k){shot={slot:k||'top'};const T=SHOT[shot.slot];
+  openSheet(`${head('Фото вещи')}
+  <div class="row" style="margin-bottom:12px">${Object.entries(SHOT).map(([x,v])=>`<button class="pill" data-act="shot" data-v="${x}" aria-pressed="${x===shot.slot}">${v.ru}</button>`).join('')}</div>
+  <div class="ref">${refSVG(shot.slot)}<ol>${T.tips.map(t=>`<li>${t}</li>`).join('')}</ol></div>
+  <div class="acts" style="margin:14px 0 8px"><label class="btn pri">Снять<input type="file" accept="image/*" capture="environment" data-shot hidden></label><label class="btn">Из галереи<input type="file" accept="image/*" data-shot hidden></label></div>
+  <p style="margin:0;font-size:12.5px;opacity:.75">После съёмки приложение проверит кадр и подскажет, подойти ближе или отойти. Для проверки фото отправляется Claude.</p>`,'Фото вещи')}
+function loadImg(file){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>res(im);im.onerror=()=>rej(new Error('img'));im.src=u})}
+function toCanvas(im,max,crop){const c=document.createElement('canvas'),sx=crop?crop[0]*im.width:0,sy=crop?crop[1]*im.height:0,sw=crop?(crop[2]-crop[0])*im.width:im.width,sh=crop?(crop[3]-crop[1])*im.height:im.height,k=Math.min(1,max/Math.max(sw,sh));
+  c.width=Math.max(1,Math.round(sw*k));c.height=Math.max(1,Math.round(sh*k));c.getContext('2d').drawImage(im,sx,sy,sw,sh,0,0,c.width,c.height);return c}
+function localCheck(im){const c=toCanvas(im,160),d=c.getContext('2d').getImageData(0,0,c.width,c.height).data,w=c.width,h=c.height,g=new Float32Array(w*h);let sum=0;
+  for(let i=0;i<w*h;i++){g[i]=.3*d[i*4]+.59*d[i*4+1]+.11*d[i*4+2];sum+=g[i]}
+  let v=0,n=0;for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){const l=4*g[y*w+x]-g[y*w+x-1]-g[y*w+x+1]-g[(y-1)*w+x]-g[(y+1)*w+x];v+=l*l;n++}
+  const out=[];if(sum/(w*h)<55)out.push('Кадр тёмный — встань лицом к окну или включи свет');if(v/n<45)out.push('Похоже, кадр смазан — поставь телефон или опри его');
+  if(im.width>im.height*1.15)out.push('Сними вертикально: так вещь занимает больше кадра');return out}
+async function askClaude(im){if(aiOff)return null;const sample=await getSample();if(!sample)return null;
+  try{const lim=await sample.limits();if(!lim||!lim.images)return null;
+    const blob=await new Promise(r=>toCanvas(im,1100).toBlob(r,'image/jpeg',.82)),T=SHOT[shot.slot];
+    const q=`Ты проверяешь фото для приложения-гардероба. Нужная вещь на фото: ${T.ru.toLowerCase()}${shot.slot==='shoes'?' (пара стоит на полу)':' (надета на человеке)'}. Позже эту вещь будут автоматически вырезать из фото, поэтому кадр должен быть чистым.
+Ответь только JSON без пояснений:
+{"verdict":"ok" или "retake","distance":"ok", "closer" или "farther","problems":[до трёх коротких фраз по-русски, пусто если всё хорошо],"advice":"одна короткая фраза по-русски, что сделать, или пустая строка","bbox":[x0,y0,x1,y1] — рамка вокруг нужной вещи в долях ширины и высоты кадра от 0 до 1,"name":"название вещи по-русски с цветом, 2–5 слов, с заглавной буквы","sub":одно из ${JSON.stringify(T.subs)},"col":одно из ${JSON.stringify(Object.keys(COL).filter(k=>k!=='animal'))} (denim — синий джинсовый, cream — молочный, camel — песочный, navy — тёмно-синий, multi — пёстрая вещь),"p":одно из ${JSON.stringify(Object.keys(PAT))},"f":нарядность 1–5 (1 дом и спорт, 2 повседневное, 3 аккуратное, 4 нарядное, 5 вечернее),"w":тепло 1–4 (1 на жару, 4 очень тёплое),"v":[одно-два из ${JSON.stringify(Object.keys(VIBE))}]}
+Правила. "farther": вещь обрезана краем кадра или упирается в край${shot.slot==='shoes'?'':', либо голова не в кадре'}. "closer": вещь занимает меньше трети высоты кадра. "retake": distance не "ok", сильно смазано или темно, вещь закрыта руками, волосами или другой одеждой, снято под сильным углом снизу или сверху${shot.slot==='shoes'?'':', либо под вещью одежда того же цвета и граница не видна'}. Иначе "ok". Не придирайся к мелочам: обычное домашнее фото с бытовым фоном — это "ok".`;
+    const r=await sample.json(q,{images:[blob],modelTier:'default',cache:false});return r&&typeof r==='object'?r:null}
+  catch(e){if(e&&e.code==='not_granted')aiOff=true;return {error:e&&e.code==='rate_limited'?'Проверка временно недоступна: слишком много запросов':e&&e.code==='not_granted'?null:'Проверить кадр не получилось'}}}
+async function onShot(file){if(!file||!shot)return;const k=shot.slot;
+  openSheet(`${head('Проверяю кадр')}<p class="empty" style="padding:30px 10px">Смотрю, всё ли в кадре и хватает ли расстояния…</p>`,'Проверяю кадр');
+  let im;try{im=await loadImg(file)}catch(e){shotSheet(k);toast('Не получилось открыть фото');return}
+  const loc=localCheck(im),ai=await askClaude(im);if(!sheet.classList.contains('on')||!shot)return;
+  const ok=ai&&!ai.error,T=SHOT[k],P=PRESET[T.pk];
+  let bb=ok&&Array.isArray(ai.bbox)&&ai.bbox.length===4&&ai.bbox.every(x=>typeof x==='number')?ai.bbox.map(x=>Math.max(0,Math.min(1,x))):null;
+  if(bb&&(bb[2]-bb[0]<.08||bb[3]-bb[1]<.08))bb=null;
+  if(bb){const px=(bb[2]-bb[0])*.05,py=(bb[3]-bb[1])*.05;bb=[Math.max(0,bb[0]-px),Math.max(0,bb[1]-py),Math.min(1,bb[2]+px),Math.min(1,bb[3]+py)]}
+  const c=toCanvas(im,440,bb);shot.photo=c.toDataURL('image/jpeg',.82);shot.ar=c.height/c.width;
+  const sub=ok&&T.subs.includes(ai.sub)?ai.sub:P.s,col=ok&&COL[ai.col]&&ai.col!=='animal'?ai.col:'',pat=ok&&PAT[ai.p]?ai.p:'solid';
+  shot.f=ok&&ai.f>=1&&ai.f<=5?Math.round(ai.f):P.f;shot.w=ok&&ai.w>=1&&ai.w<=4?Math.round(ai.w):P.w;shot.v=ok&&Array.isArray(ai.v)&&ai.v.filter(x=>VIBE[x]).length?ai.v.filter(x=>VIBE[x]).slice(0,2):P.v;
+  const good=ok&&ai.verdict==='ok'&&!loc.length,probs=(ok&&Array.isArray(ai.problems)?ai.problems.filter(x=>typeof x==='string').slice(0,3):[]).concat(loc);
+  const dist=ok&&ai.distance==='closer'?'Подойди ближе':ok&&ai.distance==='farther'?'Отойди дальше':null;
+  const title=!ok?'Проверь кадр сам':good?'Кадр хороший':dist||'Лучше переснять';
+  openSheet(`${head(title)}
+  <div class="hero" style="height:210px"><img alt="Снятая вещь" style="max-height:190px;border-radius:12px;border:4px solid #fff" src="${shot.photo}"></div>
+  ${!ok?`<p style="margin:0 0 10px;font-size:14px">${ai&&ai.error?esc(ai.error)+'. ':'Автоматическая проверка здесь недоступна. '}Сверься со списком: голова и вся вещь в кадре, по краям есть запас, ничего не закрывает вещь.</p>`:''}
+  ${probs.length?`<ul class="probs">${probs.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>`:''}
+  ${ok&&ai.advice&&!good?`<p style="margin:0 0 12px;font-weight:700">${esc(ai.advice)}</p>`:''}
+  ${good?'<p style="margin:0 0 12px;font-size:14px">Вещь целиком в кадре, расстояние подходит. Проверь, что я правильно её описал.</p>':''}
+  <form id="shotf"><label class="field">Название<input type="text" name="n" maxlength="60" value="${ok&&typeof ai.name==='string'?esc(ai.name.slice(0,60)):''}" placeholder="${T.ru}"></label>
+  <label class="field">Тип<select name="s">${T.subs.map(x=>`<option value="${x}"${x===sub?' selected':''}>${SUB[x][0]}</option>`).join('')}</select></label>
+  <div class="field">Цвет<div class="sw">${swatches(col)}</div><input type="hidden" name="col" value="${col}"></div><p class="err" id="colerr">Выбери цвет</p>
+  <label class="field">Рисунок<select name="p">${Object.entries(PAT).filter(([x])=>x!=='animal').map(([x,v])=>`<option value="${x}"${x===pat?' selected':''}>${v}</option>`).join('')}</select></label>
+  <div class="acts" style="margin:4px 0 10px"><button class="btn${good||!ok?'':' pri'}" type="button" data-act="shot" data-v="${k}">Переснять</button><button class="btn${good||!ok?' pri':''}" type="submit">${good||!ok?'Добавить в шкаф':'Всё равно добавить'}</button></div>
+  <p style="margin:0;font-size:12.5px;opacity:.75">Вещь появится карточкой с фото. Чтобы она была вырезана как остальные, положи оригинал снимка в папку «photo clothers» на компьютере и попроси Claude обновить шкаф.</p></form>`,title)}
+function editSheet(id){const i=BY[id];
+  openSheet(`${head('Исправить вещь')}<form id="editf" data-id="${id}">
+  <label class="field">Название<input type="text" name="n" maxlength="60" value="${esc(i.n)}"></label>
+  <div class="field">Цвет<div class="sw">${swatches(i.col)}</div><input type="hidden" name="col" value="${i.col}"></div>
+  <div class="two"><label class="field">Нарядность<select name="f">${FORM.map((t,k)=>k?`<option value="${k}"${k===i.f?' selected':''}>${t}</option>`:'').join('')}</select></label>
+  <label class="field">Тепло<select name="w">${WARM.map((t,k)=>k?`<option value="${k}"${k===i.w?' selected':''}>${t}</option>`:'').join('')}</select></label></div>
+  <label class="field">Рисунок<select name="p">${Object.entries(PAT).map(([k,v])=>`<option value="${k}"${k===i.p?' selected':''}>${v}</option>`).join('')}</select></label>
+  <label class="field">Цена, ₽ (чтобы считать стоимость одной носки)<input type="number" name="price" min="0" inputmode="numeric" value="${i.price||''}"></label>
+  <button class="btn pri" style="width:100%" type="submit">Сохранить</button></form>`,'Исправить вещь')}
+function shrink(file){return new Promise(res=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,420/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.8))};im.onerror=()=>res(null);im.src=r.result};r.onerror=()=>res(null);r.readAsDataURL(file)})}
+/* ---------- helpers ---------- */
+function plural(n,a,b,c){const m=n%100,k=n%10;return m>10&&m<20?c:k===1?a:k>=2&&k<=4?b:c}
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const fmt=d=>{const [,m,dd]=d.split('-');return +dd+' '+['янв','фев','мар','апр','мая','июн','июл','авг','сен','окт','ноя','дек'][m-1]};
+let tt,undoFn=null;function toast(t,undo){const el=$('#toast');undoFn=undo||null;el.innerHTML=esc(t)+(undo?'<button data-act="undo">Вернуть</button>':'');el.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),undo?5000:1800)}
+function thunk(){const s=$('#stamp');if(s){s.classList.remove('thunk');void s.offsetWidth;s.classList.add('thunk')}}
+/* ---------- router ---------- */
+const TABS={look:vLook,closet:vCloset,saved:vSaved,audit:vAudit};
+function tab(){const h=location.hash.slice(1);return TABS[h]?h:'look'}
+function render(keep){const t=tab(),pos={};document.querySelectorAll('[data-strip]').forEach(s=>pos[s.dataset.strip]=s.scrollLeft);
+  document.body.classList.toggle('him',S.who==='him');
+  document.querySelectorAll('.who button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.who));
+  document.querySelectorAll('nav a').forEach(a=>{const on=a.dataset.tab===t;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  if(t!=='look')mini.classList.remove('on');
+  TABS[t]();if(keep&&pos[keep]!=null){const s=$(`[data-strip="${keep}"]`);if(s)s.scrollLeft=pos[keep]}}
+window.addEventListener('hashchange',()=>{closeSheet();render();window.scrollTo(0,0)});
+/* ---------- events ---------- */
+function goLook(){if(tab()==='look'){render();window.scrollTo(0,0)}else location.hash='#look'}
+document.addEventListener('change',e=>{const d=e.target.dataset||{};if('shot' in d){onShot(e.target.files&&e.target.files[0]);return}if(d.mode){S.mode[S.who]=e.target.value;S.lock={};S.cur[S.who]=null;save();render();thunk();return}
+  if(!d.set)return;S[d.set]=e.target.value;roll(false);save();render();thunk()});
+document.addEventListener('click',e=>{
+  if(e.target===sheet){closeSheet();return}
+  const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,v=b.dataset.v,who=S.who;
+  if(a==='who'){S.who=v;S.lock={};S.filt='all';S.fcol=null;tuckOverride=null;save();render()}
+  else if(a==='mode'){S.mode[who]=v;S.lock={};S.cur[who]=null;save();render();thunk()}
+  else if(a==='shuffle'){roll(false);render();thunk()}
+  else if(a==='best'){roll(true);render();thunk()}
+  else if(a==='top'){window.scrollTo({top:0,behavior:'smooth'})}
+  else if(a==='tuck'){tuckOverride=b.getAttribute('aria-pressed')!=='true';render('x')}
+  else if(a==='lock'){const k=b.dataset.slot;S.lock[k]=!S.lock[k];save();render(k)}
+  else if(a==='pick'||a==='swap'){const k=b.dataset.slot,o=S.cur[who];o[k]=b.dataset.id||null;tuckOverride=null;
+    if(k!=='layer'&&o.layer&&!layerOK(BY[o.layer],BY[o.dress||o.top]))o.layer=null;save();render(k);thunk()}
+  else if(a==='keep'){const o=S.cur[who],j=JSON.stringify(o),ix=S.saved.findIndex(l=>l.w===who&&JSON.stringify(l.o)===j);
+    if(ix>=0){S.saved.splice(ix,1);toast('Убрано из избранного')}else{S.saved.push({w:who,o:Object.assign({},o),occ:S.occ,temp:S.temp,t:Date.now()});toast('Добавлено в избранное')}save();render('x')}
+  else if(a==='wear'){const o=S.cur[who],j=JSON.stringify(o),same=S.log.findIndex(l=>l.d===today()&&l.w===who&&JSON.stringify(l.o)===j);
+    if(same>=0){S.log.splice(same,1);toast('Отметка снята')}else{S.log=S.log.filter(l=>!(l.d===today()&&l.w===who));S.log.push({w:who,o:Object.assign({},o),occ:S.occ,temp:S.temp,d:today(),t:Date.now()});toast('Отмечено: надето сегодня')}save();render('x')}
+  else if(a==='filt'){S.filt=v;S.fcol=null;save();render()}
+  else if(a==='fcol'){S.fcol=S.fcol===v?null:v;save();render()}
+  else if(a==='item'){itemSheet(b.dataset.id,b.dataset.alt||null)}
+  else if(a==='edit'){editSheet(b.dataset.id)}
+  else if(a==='close'){closeSheet()}
+  else if(a==='pair'){const x=BY[b.dataset.a],y=BY[b.dataset.b],t=x.c==='bottom'?y:x,bt=x.c==='bottom'?x:y;closeSheet();S.who=x.o;S.mode[x.o]='set';S.lock={};S.cur[x.o]=finish({top:t.id,bottom:bt.id,layer:null});tuckOverride=null;save();goLook()}
+  else if(a==='build'){const i=BY[b.dataset.id];closeSheet();S.who=i.o;const P=pool(i.o);
+    const slot=i.c==='shoes'||i.c==='outer'?i.c:i.c==='dress'?'dress':i.c==='bottom'?'bottom':i.r.includes('s')&&(i.c==='top'||!P.top.some(t=>layerOK(i,t)))?'top':'layer';
+    if(slot==='dress')S.mode[i.o]='dress';else if(slot==='top'||slot==='bottom')S.mode[i.o]='set';
+    const cur={top:null,bottom:null,dress:null,layer:null,shoes:null,outer:null};cur[slot]=i.id;S.cur[i.o]=cur;S.lock={[slot]:true};
+    const okk=roll(false);if(!okk||!S.cur[i.o]||S.cur[i.o][slot]!==i.id){S.lock={};S.cur[i.o]=null;toast('С этой вещью пока не из чего собрать образ')}else toast('Вещь закреплена, остальное подобрано под неё');
+    save();goLook()}
+  else if(a==='hide'){const i=BY[b.dataset.id],snap=JSON.stringify({c:S.custom,h:S.hidden});if(i.custom)S.custom=S.custom.filter(x=>x.id!==i.id);else S.hidden.push(i.id);reindex();save();closeSheet();render();
+    toast(i.custom?'Вещь удалена':'Вещь убрана из шкафа',()=>{const s=JSON.parse(snap);S.custom=s.c;S.hidden=s.h;reindex();save();render()})}
+  else if(a==='restore'){S.hidden=S.hidden.filter(x=>x!==b.dataset.id);reindex();save();render();toast('Вещь снова в шкафу')}
+  else if(a==='undo'){if(undoFn){undoFn();undoFn=null;$('#toast').classList.remove('on')}}
+  else if(a==='add'){addSheet(b.dataset.pk,b.dataset.col)}
+  else if(a==='shot'){shotSheet(v)}
+  else if(a==='quick'){const p=PRESET[b.dataset.pk];S.custom.push({id:'c'+Date.now().toString(36),custom:1,o:who,c:p.c,s:p.s,n:b.dataset.n,col:b.dataset.col,p:'solid',f:p.f,w:p.w,v:p.v,r:p.r,alt:[],sil:p.sil});reindex();S.cur[who]=null;save();render();toast('Добавлено: '+low(b.dataset.n))}
+  else if(a==='never'){const id=b.dataset.id;S.never=S.never.includes(id)?S.never.filter(x=>x!==id):S.never.concat(id);if(S.cur[BY[id].o]&&Object.values(S.cur[BY[id].o]).includes(id))S.cur[BY[id].o]=null;save();closeSheet();render();toast(S.never.includes(id)?'Больше не предлагается в образах':'Снова участвует в образах')}
+  else if(a==='copy'){const t=JSON.stringify(S);const ta=$('#bk');ta.value=t;ta.select();try{navigator.clipboard.writeText(t).then(()=>toast('Копия скопирована — вставь её в заметки'),()=>toast('Выдели текст в поле и скопируй вручную'))}catch(x){toast('Выдели текст в поле и скопируй вручную')}}
+  else if(a==='paste'){try{const j=JSON.parse($('#bk').value);if(!j||typeof j!=='object'||!Array.isArray(j.saved))throw 0;S=Object.assign(S,j);reindex();save();render();toast('Данные восстановлены')}catch(x){toast('Это не похоже на копию данных')}}
+  else if(a==='acol'){sheet.querySelectorAll('[data-act=acol]').forEach(x=>x.setAttribute('aria-pressed',x===b));$('[name=col]',sheet).value=v;const er=$('#colerr',sheet);if(er)er.style.display='none'}
+  else if(a==='open'){const l=(b.dataset.kind==='saved'?S.saved:S.log)[+b.dataset.i];if(!l)return;S.cur[who]=Object.assign({},l.o);S.mode[who]=l.o.dress?'dress':'set';S.occ=l.occ;S.temp=l.temp;S.lock={};tuckOverride=null;save();goLook()}
+  else if(a==='unsave'||a==='unlog'){const arr=a==='unsave'?S.saved:S.log,i=+b.dataset.i,it=arr[i];arr.splice(i,1);save();render();toast(a==='unsave'?'Образ удалён из избранного':'Запись удалена',()=>{arr.splice(i,0,it);save();render()})}
+});
+document.addEventListener('submit',async e=>{e.preventDefault();const f=new FormData(e.target);
+  if(e.target.id==='addf'){const p=PRESET[f.get('pk')],col=f.get('col');if(!col){$('#colerr',sheet).style.display='block';return}
+    const it={id:'c'+Date.now().toString(36),custom:1,o:S.who,c:p.c,s:p.s,n:(f.get('n')||'').trim()||p.ru+' ('+COL[col].ru+')',col,p:f.get('p'),f:p.f,w:p.w,v:p.v,r:p.r,alt:[]};
+    it.sil=p.sil;
+    S.custom.push(it);reindex();if(S.cur[S.who])S.cur[S.who]=null;save();closeSheet();render();toast('Добавлено в шкаф')}
+  else if(e.target.id==='shotf'){const col=f.get('col');if(!col||!shot||!shot.photo){$('#colerr',sheet).style.display='block';return}
+    const k=shot.slot,sb=f.get('s'),cat=k==='layer'?'layer':k;
+    const r=k==='top'?(sb==='shirt'?'so':'s'):k==='layer'?(['cardigan','shirt','vest'].includes(sb)?'so':'o'):'';
+    S.custom.push({id:'c'+Date.now().toString(36),custom:1,o:S.who,c:cat,s:sb,n:(f.get('n')||'').trim()||SHOT[k].ru+' ('+COL[col].ru+')',col,p:f.get('p'),f:shot.f,w:shot.w,v:shot.v,r,alt:[],photo:shot.photo,ar:+shot.ar.toFixed(3)});
+    shot=null;reindex();if(S.cur[S.who])S.cur[S.who]=null;save();closeSheet();render();toast('Добавлено в шкаф')}
+  else if(e.target.id==='editf'){const id=e.target.dataset.id,pr=parseInt(f.get('price'),10);
+    const ed={n:(f.get('n')||'').trim()||BY[id].n,col:f.get('col'),f:+f.get('f'),w:+f.get('w'),p:f.get('p'),price:pr>0?pr:null};
+    const c=S.custom.find(x=>x.id===id);if(c)Object.assign(c,ed);else S.edits[id]=Object.assign(S.edits[id]||{},ed);
+    reindex();save();closeSheet();render();toast('Сохранено')}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
+render();
+</script>
+</body>
+</html>
